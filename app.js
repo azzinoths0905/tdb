@@ -1,3 +1,5 @@
+import { createDeckPicker } from "./deck.js?v=17";
+
 const byId = (id) => document.getElementById(id);
 const drawButton = byId("draw");
 const resetButton = byId("reset");
@@ -5,6 +7,7 @@ const cardView = byId("card");
 const status = byId("status");
 const timerButton = byId("start-timer");
 const installButton = byId("install");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const types = { truth: "真心话", dare: "大冒险", bonus: "特别牌" };
 const requirements = {
@@ -12,208 +15,33 @@ const requirements = {
   rimming: "舔肛", anal: "肛交",
 };
 const main = document.querySelector("main");
-const applyButton = byId("apply");
+let deckPicker;
 let gameSettings = null;
 let catalog = [];
-let selected = new Set();
-let available = [];
 
-// Each facet returns the labels that apply to a card. Missing metadata stays explicit.
 function timerSeconds(card) {
   return card?.timer && card.duration > 0 ? card.duration : 0;
 }
-function timingValues(card) {
-  const seconds = timerSeconds(card);
-  return [seconds ? `${seconds} 秒` : "无需计时"];
-}
-const facets = [
-  ["牌型", c => [types[c.type]]],
-  ["参与人数", c => [c.allin ? "全员参与" : c.np ? `${c.np} 人参与` : "未标注人数"]],
-  ["双人适用性", c => [c.exclude2 || c.np > 2 ? "不适用双人" : "适用双人"]],
-  ["计时", timingValues],
-  ["是否需要选人", c => [c.pick ? "需要选人" : "无需选人"]],
-  ["特殊要求", c => c.requires?.length ? c.requires.map(key => requirements[key] ?? key) : ["无特殊要求"]],
-];
 
-const filters = new Map();
-let matches = [];
-
-function buildFilters(cards) {
-  filters.clear();
-  const controls = byId("deck-filters");
-  controls.replaceChildren();
-  for (const [name, valuesFor] of facets) {
-    const values = new Set(cards.flatMap(valuesFor));
-    if (values.size < 2) continue;
-    const group = document.createElement("fieldset");
-    group.className = "multi-filter";
-    const legend = document.createElement("legend");
-    legend.textContent = name + "（可多选）";
-    group.append(legend);
-    function tag(text, container = group) {
-      const label = document.createElement("label");
-      const input = document.createElement("input");
-      input.type = "checkbox";
-      input.value = text;
-      input.checked = true;
-      const span = document.createElement("span");
-      span.textContent = text;
-      label.append(input, span);
-      container.append(label);
-      return input;
-    }
-    const all = tag("全选");
-    let timed;
-    let durations = [];
-    let options;
-    if (valuesFor === timingValues) {
-      const untimed = tag("无需计时");
-      timed = tag("需要计时");
-      const seconds = [...new Set(cards.map(timerSeconds))].filter(Boolean).sort((a,b) => a-b);
-      const row = document.createElement("div");
-      row.className = "duration-options";
-      row.setAttribute("role", "group");
-      row.setAttribute("aria-label", "计时时长");
-      group.append(row);
-      durations = seconds.map(value => tag(`${value} 秒`, row));
-      options = [untimed, ...durations];
-    } else {
-      options = Array.from(values, value => tag(value));
-    }
-    function syncParent(parent, children) {
-      const count = children.filter(option => option.checked).length;
-      parent.checked = count === children.length;
-      parent.indeterminate = count > 0 && !parent.checked;
-    }
-    group.addEventListener("change", event => {
-      if (event.target === all) {
-        for (const option of options) option.checked = all.checked;
-      } else if (event.target === timed) {
-        for (const option of durations) option.checked = timed.checked;
-      }
-      if (timed) syncParent(timed, durations);
-      syncParent(all, options);
-      if (all.checked) filters.delete(valuesFor);
-      else filters.set(valuesFor, new Set(options.filter(option => option.checked).map(option => option.value)));
-      showOptions();
-    });
-    controls.append(group);
-  }
-}
-
-byId("clear-filters").addEventListener("click", () => {
-  filters.clear();
-  for (const input of byId("deck-filters").querySelectorAll("input")) {
-    input.checked = true;
-    input.indeterminate = false;
-  }
-  showOptions();
-});
-byId("use-matches").addEventListener("click", () => {
-  for (const {index} of available) selected.delete(index);
-  for (const {index} of matches) selected.add(index);
-  showOptions();
-});
-
-function updateDeckCount() {
-  const count = available.filter(({index}) => selected.has(index)).length;
-  byId("deck-count").textContent = count ? `已选 ${count} / ${available.length} 张` : available.length ? "请至少选一张牌" : "请至少选择一个尺度";
-  applyButton.disabled = !count;
-}
-
-function showOptions() {
-  const levels = selectedLevels();
-  const levelCount = levels.length;
-  byId("all-levels").checked = levelCount === document.querySelectorAll('[name="free-level"]').length;
-  byId("all-levels").indeterminate = levelCount > 0 && !byId("all-levels").checked;
-  if (!decks) return;
-  available = catalog.filter(entry => levels.includes(entry.level));
-  matches = available.filter(({card}) => {
-    for (const [valuesFor, chosen] of filters) {
-      if (!valuesFor(card).some(value => chosen.has(value))) return false;
-    }
-    return true;
-  });
-  byId("clear-filters").disabled = !filters.size;
-  byId("match-count").hidden = !filters.size;
-  byId("match-count").textContent = matches.length ? `匹配 ${matches.length} 张` : "没有匹配的牌，可调整或重置筛选。";
-  byId("use-matches").hidden = !filters.size || !matches.length;
-  updateDeckCount();
-  const groups = byId("deck-groups");
-  groups.replaceChildren();
-  for (const [type, title] of Object.entries(types)) {
-    const entries = matches.filter(({card}) => card.type === type);
-    if (!entries.length) continue;
-    const details = document.createElement("details");
-    const summary = document.createElement("summary");
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "quiet";
-    function refresh() {
-      const count = entries.filter(({index}) => selected.has(index)).length;
-      summary.textContent = `${title} · ${count} / ${entries.length}`;
-      toggle.textContent = "全选";
-      toggle.setAttribute("aria-pressed", count === entries.length ? "true" : count ? "mixed" : "false");
-      updateDeckCount();
-    }
-    details.open = filters.size > 0;
-    details.append(summary, toggle);
-    function setCard(index, checked) {
-      if (checked) selected.add(index);
-      else selected.delete(index);
-    }
-    for (const {card, index, level} of entries) {
-      const label = document.createElement("label");
-      const input = document.createElement("input");
-      input.type = "checkbox";
-      input.value = index;
-      input.checked = selected.has(index);
-      input.addEventListener("change", () => { setCard(index, input.checked); refresh(); });
-      const caption = document.createElement("span");
-      caption.textContent = `尺度 ${level} · ${(card.textFree ?? card.text)}`;
-      label.append(input, caption);
-      details.append(label);
-    }
-    toggle.addEventListener("click", () => {
-      const checked = entries.some(({index}) => !selected.has(index));
-      for (const input of details.querySelectorAll("input")) {
-        input.checked = checked;
-        setCard(Number(input.value), checked);
-      }
-      refresh();
-    });
-    refresh();
-    groups.append(details);
-  }
-}
 let depth = 0;
 let returning = false;
 const positions = new Map();
 history.scrollRestoration = "manual";
 function displayScreen(screen, direction = "forward") {
+  if (screen !== "game") pauseTimer();
   main.dataset.screen = screen;
+  byId("immerse").hidden = screen !== "game";
+  setImmersive(screen === "game" && !!history.state?.immersive);
   byId("nav-back").hidden = screen === "home";
   byId("nav-back").setAttribute("aria-label", history.state?.editing ? "返回牌桌，放弃未保存的设置" : "返回上一页");
   byId("resume").hidden = !gameSettings;
-  if (screen === "setup") {
-    if (gameSettings) {
-      for (const input of byId("free-levels").querySelectorAll("input")) {
-        input.checked = gameSettings.levels.includes(input.value);
-      }
-      for (const {level,index} of catalog) {
-        if (gameSettings.levels.includes(level)) selected.delete(index);
-      }
-      for (const index of gameSettings.indices) selected.add(index);
-    }
-    showOptions();
-    if (decks) applyButton.textContent = history.state?.editing ? "保存设置" : "开始游戏";
-  }
+  if (screen === "setup") deckPicker.open(gameSettings, history.state?.editing);
   const previous = direction === "back" ? positions.get(depth) : null;
   const heading = byId({home:"enter", quick:"quick-title", setup:"setup-title", game:"round"}[screen]);
   const focus = previous?.focus?.checkVisibility?.() ? previous.focus : heading;
   focus.focus({preventScroll:true});
   window.scrollTo(0, previous?.y ?? 0);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (!reduceMotion.matches) {
     const panel = main.querySelector({home:".intro", quick:".quick", setup:".settings", game:".play"}[screen]);
     panel.animate([
       {opacity:0.6, transform:`translateX(${direction === "back" ? -16 : 20}px)`},
@@ -252,8 +80,35 @@ window.addEventListener("popstate", event => {
   const direction = nextDepth < depth ? "back" : "forward";
   depth = nextDepth;
   if (main.dataset.screen !== screen) displayScreen(screen, direction);
+  else if (screen === "game") setImmersive(!!event.state?.immersive);
   if (event.state?.sheet && !byId(event.state.sheet).open) byId(event.state.sheet).showModal();
 });
+function setImmersive(enabled) {
+  if (main.classList.contains("immersive") === enabled) return;
+  main.classList.toggle("immersive", enabled);
+  byId("exit-immersive").hidden = !enabled;
+  if (main.dataset.screen === "game") {
+    byId(enabled ? "exit-immersive" : "immerse").focus({preventScroll:true});
+  }
+}
+
+function enterImmersive() {
+  history.pushState({...history.state, immersive:true}, "");
+  setImmersive(true);
+}
+byId("immerse").addEventListener("click", enterImmersive);
+byId("exit-immersive").addEventListener("click", goBack);
+window.addEventListener("keydown", event => {
+  if (main.dataset.screen !== "game" || event.repeat || event.ctrlKey || event.metaKey ||
+      event.altKey || event.isComposing || document.querySelector("dialog[open]")) return;
+  if (event.key.toLowerCase() === "f") {
+    if (main.classList.contains("immersive")) goBack();
+    else enterImmersive();
+  } else if (event.key === "Escape" && main.classList.contains("immersive")) {
+    goBack();
+  }
+});
+
 byId("enter").addEventListener("click", () => navigate("quick"));
 byId("resume").addEventListener("click", () => navigate("game"));
 byId("nav-back").addEventListener("click", goBack);
@@ -269,29 +124,24 @@ for (const button of document.querySelectorAll(".presets button")) {
 byId("edit").addEventListener("click", () => navigate("setup"));
 byId("guide").addEventListener("click", () => openSheet("guide-help"));
 
-applyButton.addEventListener("click", () => {
-  if (!decks) return;
-  const selection = {
-    levels: selectedLevels(),
-    indices: available.filter(({index}) => selected.has(index)).map(({index}) => index),
-  };
-  const editing = history.state?.editing;
-  const changed = JSON.stringify(selection) !== JSON.stringify(gameSettings);
+function applyDeck(selection, shouldShuffle) {
+  const editing = history.state?.editing && gameSettings;
   gameSettings = selection;
-  if (changed || !editing) reshuffle();
+  if (shouldShuffle) reshuffle();
+  else showRound();
   if (editing) goBack();
   else navigate("game", true);
-});
+}
 
-let decks;
 let pile = [];
 let duration = 0;
+let timeLeft = 0;
 let interval = null;
 let deadline = 0;
 let installPrompt = null;
 
-function selectedLevels() {
-  return Array.from(document.querySelectorAll('input[name="free-level"]:checked'), input => input.value);
+function showRound() {
+  byId("round").textContent = `纯翻牌 · 尺度 ${gameSettings.levels.join("、")}`;
 }
 
 function updateControls() {
@@ -308,67 +158,84 @@ function stopTimer() {
   interval = null;
 }
 
-function showTime(seconds) {
-  const minutes = Math.floor(seconds / 60);
-  byId("remaining").textContent = `${minutes}:${String(seconds % 60).padStart(2, "0")}`;
+function vibrate(pattern) {
+  if (!document.hidden && navigator.userActivation?.hasBeenActive && !reduceMotion.matches) {
+    navigator.vibrate?.(pattern);
+  }
+}
+
+function showTime() {
+  const seconds = Math.ceil(timeLeft / 1000);
+  const clock = byId("remaining");
+  const display = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  if (clock.textContent !== display) clock.textContent = display;
+  clock.style.setProperty("--left", `${100 * timeLeft / duration}%`);
 }
 
 function prepareTimer(card) {
   stopTimer();
-  duration = timerSeconds(card);
-  byId("timer").hidden = !duration;
-  byId("remaining").hidden = true;
-  byId("timer-status").hidden = true;
-  timerButton.hidden = false;
-  timerButton.textContent = duration ? `开始计时 · ${duration} 秒` : "开始计时";
-  if (duration) showTime(duration);
+  duration = timerSeconds(card) * 1000;
+  timeLeft = duration;
+  const timer = byId("timer");
+  timer.hidden = !duration;
+  timer.classList.remove("finished");
+  byId("timer-status").textContent = "";
+  timerButton.textContent = "开始计时";
+  if (duration) showTime();
 }
 
 function updateTimer() {
-  const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-  showTime(seconds);
-  if (seconds === 0) {
+  if (interval === null) return;
+  timeLeft = Math.max(0, deadline - Date.now());
+  showTime();
+  if (!timeLeft) {
     stopTimer();
-    timerButton.hidden = false;
     timerButton.textContent = "再计一次";
     byId("timer-status").textContent = "时间到";
+    byId("timer").classList.add("finished");
+    vibrate([80, 70, 80]);
+  }
+}
+
+function pauseTimer() {
+  if (interval === null) return;
+  updateTimer();
+  if (timeLeft) {
+    stopTimer();
+    timerButton.textContent = "继续计时";
+    byId("timer-status").textContent = "已暂停";
   }
 }
 
 timerButton.addEventListener("click", () => {
-  if (!duration || interval !== null) return;
-  deadline = Date.now() + duration * 1000;
-  timerButton.hidden = true;
-  byId("remaining").hidden = false;
-  byId("timer-status").hidden = false;
+  if (!duration) return;
+  if (interval !== null) return pauseTimer();
+  if (!timeLeft) timeLeft = duration;
+  deadline = Date.now() + timeLeft;
+  byId("timer").classList.remove("finished");
+  timerButton.textContent = "暂停";
   byId("timer-status").textContent = "计时中";
-  interval = setInterval(updateTimer, 200);
+  interval = setInterval(updateTimer, 100);
   updateTimer();
 });
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) updateTimer();
+});
 
-function render(card, state = card ? "drawn" : "ready") {
-  const messages = {
-    ready: ["准备开牌", "轻点牌背，翻开第一张。", "翻开卡牌"],
-    loading: ["正在加载牌库", "", "抽一张"],
-    empty: ["这叠牌抽完了", "", "重新洗牌"],
-    error: ["牌库暂时无法加载", "连接网络后重试。", "重试"],
-    drawn: ["", "", "抽一张"],
-  };
-  const [title, description, action] = messages[state];
-  const text = card ? (card.textFree ?? card.text) : description;
-  cardView.dataset.state = state;
+function render(card) {
+  const text = card ? (card.textFree ?? card.text) : "轻点牌背，或左右滑动翻牌";
+  cardView.querySelector(".card-scroll").scrollTop = 0;
+  cardView.dataset.state = card ? "drawn" : "ready";
   cardView.classList.toggle("has-card", Boolean(card));
-  cardView.toggleAttribute("data-long", text.length > 90);
+  cardView.toggleAttribute("data-long", text.length > 65);
   byId("card-header").hidden = !card;
-  byId("card-title").hidden = !title;
-  byId("card-title").textContent = title;
+  byId("card-title").hidden = !!card;
   byId("kind").textContent = types[card?.type] ?? "";
   byId("card-text").textContent = text;
-  drawButton.textContent = action;
-  byId("flip").hidden = state !== "ready" || !gameSettings;
+  drawButton.textContent = !card ? "翻开卡牌" : pile.length ? "翻下一张" : "重新洗牌";
+  byId("flip").hidden = !!card;
   cardView.dataset.kind = card?.type ?? "";
-  byId("round").textContent = gameSettings ? `纯翻牌 · 尺度 ${gameSettings.levels.join("、")}` : "";
-  if (card) drawButton.textContent = pile.length ? "翻下一张" : "重新洗牌";
+  showRound();
 
   const details = byId("details");
   details.replaceChildren();
@@ -400,8 +267,30 @@ function reshuffle() {
   updateControls();
 }
 
+// Keep the previous face visible until the card is edge-on. The live face
+// updates synchronously, so navigation and the timer never wait on an animation.
+function flipCard(direction) {
+  if (reduceMotion.matches) return;
+  const oldFace = cardView.cloneNode(true);
+  oldFace.querySelector("#flip").remove();
+  oldFace.removeAttribute("id");
+  oldFace.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+  oldFace.inert = true;
+  oldFace.setAttribute("aria-hidden", "true");
+  cardView.after(oldFace);
+  oldFace.querySelector(".card-scroll").scrollTop = cardView.querySelector(".card-scroll").scrollTop;
+  const turn = angle => `perspective(1100px) rotateY(${angle * direction}deg)`;
+  const outgoing = oldFace.animate([{transform:turn(0)}, {transform:turn(90)}],
+    {duration:155, easing:"ease-in", fill:"forwards"});
+  outgoing.onfinish = outgoing.oncancel = () => oldFace.remove();
+  cardView.animate([
+    {transform:turn(-90), filter:"brightness(1.35)"},
+    {transform:turn(0), filter:"brightness(1)"},
+  ], {delay:155, duration:220, easing:"ease-out", fill:"backwards"});
+}
+
 let lastAction = -Infinity;
-function drawCard() {
+function drawCard(direction = 1) {
   if (main.dataset.screen !== "game" || performance.now() - lastAction < 400) return;
   lastAction = performance.now();
   drawButton.focus({preventScroll:true});
@@ -409,20 +298,36 @@ function drawCard() {
     reshuffle();
     return;
   }
+  flipCard(direction);
   render(pile.pop());
   updateControls();
+  vibrate(12);
 }
-drawButton.addEventListener("click", drawCard);
-byId("flip").addEventListener("click", drawCard);
+drawButton.addEventListener("click", () => drawCard());
+byId("flip").addEventListener("click", () => drawCard());
+
+let swipe = null;
+cardView.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button !== 0 || event.target.closest(".timer") || !pile.length) {
+    swipe = null;
+    return;
+  }
+  swipe = {id:event.pointerId, x:event.clientX, y:event.clientY};
+  event.target.setPointerCapture(event.pointerId);
+});
+cardView.addEventListener("pointercancel", () => { swipe = null; });
+cardView.addEventListener("pointerup", event => {
+  if (event.pointerId !== swipe?.id) return;
+  const dx = event.clientX - swipe.x;
+  const dy = event.clientY - swipe.y;
+  swipe = null;
+  if (Math.abs(dx) >= Math.max(42, cardView.clientWidth * .15) && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    drawCard(Math.sign(dx));
+  }
+});
 resetButton.addEventListener("click", () => openSheet("shuffle-help"));
 byId("confirm-shuffle").addEventListener("click", reshuffle);
 
-byId("free-levels").addEventListener("change", event => {
-  if (event.target === byId("all-levels")) {
-    for (const input of document.querySelectorAll('[name="free-level"]')) input.checked = event.target.checked;
-  }
-  showOptions();
-});
 for (const dialog of document.querySelectorAll("dialog")) {
   dialog.addEventListener("close", () => {
     if (history.state?.sheet === dialog.id) goBack();
@@ -469,15 +374,10 @@ export async function loadDeck() {
       throw new Error(`Missing level ${level}`);
     }
   }
-  decks = data;
-  catalog = Object.entries(decks).flatMap(([level, cards]) =>
+  catalog = Object.entries(data).flatMap(([level, cards]) =>
     cards.map(card => ({level, card}))
   ).map((entry, index) => ({...entry, index}));
-  selected = new Set(catalog.map(entry => entry.index));
+  deckPicker = createDeckPicker({catalog, types, requirements, timerSeconds, applyDeck});
   for (const button of document.querySelectorAll(".presets button")) button.disabled = false;
   byId("quick-status").textContent = "";
-  buildFilters(catalog.map(entry => entry.card));
-  applyButton.disabled = false;
-  applyButton.textContent = "开始游戏";
-  showOptions();
 }

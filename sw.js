@@ -1,7 +1,7 @@
 const cachePrefix = "kaipai-";
-const cacheName = `${cachePrefix}v16`;
+const cacheName = `${cachePrefix}v17`;
 const shell = [
-  "./index.html", "./style.css?v=16", "./app.js?v=16", "./cards-cn.json?v=3",
+  "./index.html", "./style.css?v=17", "./app.js?v=17", "./deck.js?v=17", "./cards-cn.json?v=3",
   "./fonts/kaipai-serif.woff", "./moonlake.jpg",
   "./manifest.webmanifest", "./icons/kaipai-32.png", "./icons/kaipai-192.png", "./icons/kaipai-512.png", "./icons/kaipai-maskable.png",
 ];

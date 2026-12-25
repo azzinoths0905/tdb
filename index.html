@@ -31,7 +31,14 @@
   <header class="top">
     <button id="nav-back" class="quiet" type="button" hidden><span aria-hidden="true">‹</span> 返回</button>
     <span class="brand"><img src="./icons/kaipai-192.png" alt="" width="38" height="38"> 开牌</span>
-    <nav aria-label="游戏工具"><button id="guide" class="quiet" type="button">游戏玩法</button><button id="install" class="quiet" type="button">安装</button></nav>
+    <nav aria-label="游戏工具">
+      <button id="guide" class="quiet" type="button">游戏玩法</button>
+      <button id="install" class="quiet" type="button">安装</button>
+      <button id="immerse" class="quiet" type="button" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3V7M13 3H17V7M7 17H3V13M13 17H17V13"/></svg>
+        沉浸
+      </button>
+    </nav>
   </header>
   <main data-screen="home">
     <section class="intro" aria-labelledby="title">
@@ -58,52 +65,78 @@
         <button id="custom" type="button" class="quiet">自定义牌组 →</button>
       </section>
       <aside class="settings" aria-label="牌局设置">
-        <div class="setup-head"><h2 tabindex="-1" id="setup-title">设置牌局</h2></div>
+        <div class="setup-head">
+          <h2 tabindex="-1" id="setup-title">自定义牌组</h2>
+          <button id="clear-filters" class="quiet" type="button" disabled>重置筛选</button>
+        </div>
         <fieldset id="free-levels">
-          <legend>尺度（可多选）</legend>
+          <legend>尺度 <small>可多选</small></legend>
           <label><input id="all-levels" type="checkbox"><span>全选</span></label>
-          <label><input type="checkbox" name="free-level" value="1" checked><span>Ⅰ 破冰</span></label>
-          <label><input type="checkbox" name="free-level" value="2"><span>Ⅱ 升温</span></label>
-          <label><input type="checkbox" name="free-level" value="3"><span>Ⅲ 进阶</span></label>
-          <label><input type="checkbox" name="free-level" value="4"><span>Ⅳ 大胆</span></label>
+          <label><input type="checkbox" name="free-level" value="1" checked><span><i>Ⅰ</i>破冰</span></label>
+          <label><input type="checkbox" name="free-level" value="2"><span><i>Ⅱ</i>升温</span></label>
+          <label><input type="checkbox" name="free-level" value="3"><span><i>Ⅲ</i>进阶</span></label>
+          <label><input type="checkbox" name="free-level" value="4"><span><i>Ⅳ</i>大胆</span></label>
         </fieldset>
-        <section id="deck-options" aria-label="自选牌组">
-          <h3>自选牌组</h3>
-          <details id="filter-panel" open><summary>按属性筛选</summary>
-            <div id="deck-filters"></div>
-            <button id="clear-filters" class="quiet" type="button">重置筛选</button>
-          </details>
-          <p id="match-count" role="status"></p>
-          <button id="use-matches" class="quiet" type="button" hidden>仅选中匹配的牌</button>
-          <p id="deck-count" role="status"></p><div id="deck-groups"></div>
+        <fieldset id="shortcuts">
+          <legend>快捷筛选</legend>
+          <button type="button" data-filter="pair" aria-pressed="false">双人适用</button>
+          <button type="button" data-filter="requirements" aria-pressed="false">无需道具</button>
+          <button type="button" data-filter="time" aria-pressed="false">无需计时</button>
+        </fieldset>
+        <details id="filter-panel">
+          <summary>高级筛选 <small id="filter-count"></small></summary>
+          <div id="deck-filters"></div>
+        </details>
+        <section id="deck-options" aria-labelledby="pick-title">
+          <div class="pick-heading">
+            <h3 id="pick-title">逐张挑选</h3>
+            <span id="deck-count" role="status"></span>
+          </div>
+          <div id="deck-groups"></div>
         </section>
-        <button id="apply" class="primary" disabled type="button">正在加载牌库…</button>
+        <div class="setup-actions">
+          <button id="apply" class="primary" disabled type="button">开始游戏</button>
+        </div>
       </aside>
       <section class="play" aria-label="抽牌区">
         <div class="gamebar"><span id="round" tabindex="-1"></span><button type="button" id="edit" class="quiet">牌局设置</button></div>
-        <article id="card" class="card" aria-live="polite">
-          <div id="card-header" class="card-header" hidden><span id="kind"></span></div>
-          <button id="flip" type="button" aria-label="翻开卡牌" hidden></button>
-          <div class="card-center"><div class="suit" aria-hidden="true"><i></i></div>
-            <h2 id="card-title">准备开牌</h2>
-            <p id="card-text">选好等级，抽一张试试。</p>
-          </div>
-          <div id="details" class="details" hidden></div>
-          <div id="timer" class="timer" hidden>
-            <span id="remaining" role="timer" hidden></span>
-            <span id="timer-status" role="status" hidden></span>
-            <button id="start-timer" type="button">开始计时</button>
-          </div>
-        </article>
+        <div class="card-stage">
+          <article id="card" class="card">
+            <button id="flip" type="button" aria-label="翻开卡牌" hidden></button>
+            <div class="card-scroll" aria-live="polite" aria-atomic="true">
+              <div id="card-header" class="card-header" hidden><span id="kind"></span></div>
+              <div class="card-center">
+                <div class="suit" aria-hidden="true"><i></i></div>
+                <h2 id="card-title">准备开牌</h2>
+                <p id="card-text" class="prompt"></p>
+              </div>
+              <div id="details" class="details" hidden></div>
+            </div>
+            <div id="timer" class="timer" hidden>
+              <span id="remaining" class="timer-ring" role="timer" aria-live="off"></span>
+              <span id="timer-status" role="status"></span>
+              <button id="start-timer" type="button">开始计时</button>
+            </div>
+          </article>
+        </div>
         <div class="actions">
           <button id="draw" class="primary" type="button" disabled>抽一张</button>
-          <button id="reset" class="quiet" type="button" hidden>重新洗牌</button>
+          <div class="play-meta">
+            <p id="status" role="status">正在加载牌库…</p>
+            <button id="reset" class="quiet" type="button" hidden>重新洗牌</button>
+            <button id="exit-immersive" type="button" class="quiet" hidden>退出沉浸</button>
+          </div>
         </div>
-        <p id="status" role="status">正在加载牌库…</p>
       </section>
     </div>
   </main>
-  <dialog id="guide-help" aria-labelledby="guide-title"><h2 id="guide-title">怎么玩</h2><p>点一个难度即可开局。想自己挑牌时，进入「自定义牌组」，按尺度和属性选牌。翻开牌背开始游戏；遇到想跳过的牌，直接点「翻下一张」。</p><form method="dialog"><button class="primary">知道了</button></form></dialog>
+  <dialog id="guide-help" aria-labelledby="guide-title">
+    <h2 id="guide-title">怎么玩</h2>
+    <p>选一个难度快速开局，或自定义牌组。筛选会直接生效，还可以展开牌型，逐张取消不想玩的牌。</p>
+    <p>轻点牌背开始。左右滑动牌面或点「翻下一张」都能换牌。只玩大家都愿意的内容，随时可以跳过。</p>
+    <p>计时牌可以暂停和继续。点「沉浸」收起工具栏，点「退出沉浸」或返回即可恢复。</p>
+    <form method="dialog"><button class="primary">知道了</button></form>
+  </dialog>
   <dialog id="shuffle-help" aria-labelledby="shuffle-title">
     <h2 id="shuffle-title">重新洗牌？</h2><p>已抽过的牌会放回当前牌堆。</p>
     <form method="dialog"><button class="quiet" autofocus>继续翻牌</button><button class="primary" id="confirm-shuffle">重新洗牌</button></form>
@@ -121,7 +154,7 @@
     async function prepareOffline() {
       if (!("serviceWorker" in navigator)) return;
       const workers = navigator.serviceWorker;
-      const url = new URL("./sw.js?v=16", location.href).href;
+      const url = new URL("./sw.js?v=17", location.href).href;
       if (workers.controller?.scriptURL === url) return;
 
       let registration;
@@ -165,7 +198,7 @@
       const css = new Promise((resolve, reject) => {
         const link = document.createElement("link");
         link.rel = "stylesheet";
-        link.href = "./style.css?v=16";
+        link.href = "./style.css?v=17";
         link.onload = resolve;
         link.onerror = reject;
         document.head.append(link);
@@ -173,7 +206,7 @@
       const background = new Image();
       background.src = "./moonlake.jpg";
       await Promise.all([
-        import("./app.js?v=16").then(app => app.loadDeck()),
+        import("./app.js?v=17").then(app => app.loadDeck()),
         css.then(() => document.fonts.load("16px Kaipai")),
         background.decode()
       ]);
