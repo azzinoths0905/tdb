@@ -30,7 +30,7 @@
   </section>
   <header class="top">
     <button id="nav-back" class="quiet" type="button" hidden><span aria-hidden="true">‹</span> 返回</button>
-    <span class="brand"><img src="./icons/kaipai-192.png" alt="" width="38" height="38"> 开牌</span>
+    <span class="brand"><img src="./icons/kaipai-192.png" alt="" width="38" height="38" onerror="this.hidden=true"> 开牌</span>
     <nav aria-label="游戏工具">
       <button id="guide" class="quiet" type="button">游戏玩法</button>
       <button id="install" class="quiet" type="button">安装</button>
@@ -45,16 +45,32 @@
       <div class="hero-copy">
         <p class="eyebrow"><b>18+</b> 成人派对游戏</p>
         <h1 id="title">真心话<br><em>大冒险</em></h1>
-        <p class="summary">四个尺度 · 275 张牌 · 自选牌组</p>
-        <button id="enter" class="primary" type="button"><strong id="enter-label">进入牌桌</strong> <span aria-hidden="true">→</span></button>
+        <p class="summary" id="summary">四个尺度 · 自选牌组</p>
+        <div class="home-actions">
+          <button id="home-resume" type="button" class="primary" hidden>继续牌局 <span aria-hidden="true">→</span></button>
+          <button id="enter" class="primary" type="button"><strong id="enter-label">进入牌桌</strong> <span aria-hidden="true">→</span></button>
+        </div>
       </div>
       <div class="horizon" aria-hidden="true"><i></i>✧<i></i></div>
     </section>
     <div class="layout">
       <section class="quick" aria-labelledby="quick-title">
-        <div class="setup-head"><h2 id="quick-title" tabindex="-1">选个难度</h2></div>
-        <p class="quick-hint">点一个难度，就能翻牌。第一次玩？从「破冰」开始。</p>
-        <button id="resume" class="primary" type="button" hidden>继续当前牌局</button>
+        <div class="setup-head">
+          <h2 id="quick-title" tabindex="-1">选择牌组</h2>
+          <button id="custom" type="button" class="quiet">＋ 自定义牌组</button>
+        </div>
+        <div id="current-game" hidden>
+          <button id="resume" type="button"><span aria-hidden="true">▶</span><span>继续牌局<small id="resume-detail"></small></span></button>
+          <button id="end-round" type="button" class="quiet">结束</button>
+        </div>
+        <section id="library" aria-labelledby="library-title" hidden>
+          <div class="library-heading">
+            <h3 id="library-title">常用牌组</h3>
+            <button type="button" id="all-saved" aria-expanded="false" aria-controls="saved-decks" hidden></button>
+          </div>
+          <div id="saved-decks"></div>
+        </section>
+        <div class="quick-heading"><h3>快速开始</h3><span class="quick-hint">初次玩，试试「破冰」</span></div>
         <div class="presets">
           <button data-level="1" disabled><i aria-hidden="true">Ⅰ</i><strong>破冰</strong><small>从真心话聊起</small></button>
           <button data-level="2" disabled><i aria-hidden="true">Ⅱ</i><strong>升温</strong><small>问答与挑战穿插</small></button>
@@ -62,7 +78,6 @@
           <button data-level="4" disabled><i aria-hidden="true">Ⅳ</i><strong>大胆</strong><small>最高尺度的大冒险</small></button>
         </div>
         <p id="quick-status" role="status">正在加载牌库…</p>
-        <button id="custom" type="button" class="quiet">自定义牌组 →</button>
       </section>
       <aside class="settings" aria-label="牌局设置">
         <div class="setup-head">
@@ -95,11 +110,18 @@
           <div id="deck-groups"></div>
         </section>
         <div class="setup-actions">
+          <button id="save-deck" type="button" class="quiet" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14l-5-3.5L5 17z"/></svg>
+            <span>存为常用</span>
+          </button>
           <button id="apply" class="primary" disabled type="button">开始游戏</button>
         </div>
       </aside>
       <section class="play" aria-label="抽牌区">
-        <div class="gamebar"><span id="round" tabindex="-1"></span><button type="button" id="edit" class="quiet">牌局设置</button></div>
+        <div class="gamebar">
+          <div class="round-info"><span id="round" tabindex="-1"></span><progress id="round-progress" aria-label="翻牌进度"></progress></div>
+          <button type="button" id="edit" class="quiet">牌局设置</button>
+        </div>
         <div class="card-stage">
           <article id="card" class="card">
             <button id="flip" type="button" aria-label="翻开卡牌" hidden></button>
@@ -120,7 +142,13 @@
           </article>
         </div>
         <div class="actions">
-          <button id="draw" class="primary" type="button" disabled>抽一张</button>
+          <div class="draw-row">
+            <button id="undo" class="quiet" type="button" aria-label="撤销翻牌" disabled>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4 3 9l5 5M3 9h8a6 6 0 0 1 6 6"/></svg>
+              撤销
+            </button>
+            <button id="draw" class="primary" type="button" disabled>抽一张</button>
+          </div>
           <div class="play-meta">
             <p id="status" role="status">正在加载牌库…</p>
             <button id="reset" class="quiet" type="button" hidden>重新洗牌</button>
@@ -130,16 +158,39 @@
       </section>
     </div>
   </main>
+  <div id="notice" role="status" hidden></div>
+  <dialog id="save-sheet" aria-labelledby="save-title">
+    <form id="save-form">
+      <h2 id="save-title">存为常用牌组</h2>
+      <p id="save-detail"></p>
+      <label for="deck-name">牌组名称</label>
+      <input id="deck-name" type="text" maxlength="18" required autocomplete="off" placeholder="例如，周末双人局" autofocus>
+      <small id="name-error" role="alert"></small>
+      <div class="sheet-actions">
+        <button type="button" class="quiet" data-dismiss>取消</button>
+        <button type="submit" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirm-sheet" aria-labelledby="confirm-title" aria-describedby="confirm-detail">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-detail"></p>
+    <div class="sheet-actions">
+      <button type="button" class="quiet" data-dismiss autofocus>取消</button>
+      <button id="confirm-action" type="button" class="primary"></button>
+    </div>
+  </dialog>
   <dialog id="guide-help" aria-labelledby="guide-title">
     <h2 id="guide-title">怎么玩</h2>
     <p>选一个难度快速开局，或自定义牌组。筛选会直接生效，还可以展开牌型，逐张取消不想玩的牌。</p>
-    <p>轻点牌背开始。左右滑动牌面或点「翻下一张」都能换牌。只玩大家都愿意的内容，随时可以跳过。</p>
+    <p>轻点牌背开始。左右滑动或点「翻下一张」都能换牌，点「撤销」回到上一张。只玩大家都愿意的内容，随时可以跳过。</p>
     <p>计时牌可以暂停和继续。点「沉浸」收起工具栏，点「退出沉浸」或返回即可恢复。</p>
+    <p>进度和常用牌组仅保存在本机浏览器。可在选牌页结束牌局或删除常用牌组。</p>
     <form method="dialog"><button class="primary">知道了</button></form>
   </dialog>
   <dialog id="shuffle-help" aria-labelledby="shuffle-title">
-    <h2 id="shuffle-title">重新洗牌？</h2><p>已抽过的牌会放回当前牌堆。</p>
-    <form method="dialog"><button class="quiet" autofocus>继续翻牌</button><button class="primary" id="confirm-shuffle">重新洗牌</button></form>
+    <h2 id="shuffle-title">重新洗牌？</h2><p>当前进度和计时会清空，已翻过的牌会放回牌堆。</p>
+    <form method="dialog" class="sheet-actions"><button class="quiet" autofocus>取消</button><button class="primary" id="confirm-shuffle">重新洗牌</button></form>
   </dialog>
   <dialog id="install-help" aria-labelledby="install-title">
     <h2 id="install-title">安装开牌</h2>
@@ -154,8 +205,15 @@
     async function prepareOffline() {
       if (!("serviceWorker" in navigator)) return;
       const workers = navigator.serviceWorker;
-      const url = new URL("./sw.js?v=17", location.href).href;
-      if (workers.controller?.scriptURL === url) return;
+      const url = new URL("./sw.js", location.href).href;
+      if (workers.controller) {
+        // An old ?v= registration can already serve the complete new release.
+        // Migrate its address when online, without making offline play wait.
+        if (workers.controller.scriptURL !== url && navigator.onLine) {
+          workers.register(url).catch(() => {});
+        }
+        return;
+      }
 
       let registration;
       try {
@@ -198,18 +256,13 @@
       const css = new Promise((resolve, reject) => {
         const link = document.createElement("link");
         link.rel = "stylesheet";
-        link.href = "./style.css?v=17";
+        link.href = "./style.css?v=21";
         link.onload = resolve;
         link.onerror = reject;
         document.head.append(link);
       });
-      const background = new Image();
-      background.src = "./moonlake.jpg";
-      await Promise.all([
-        import("./app.js?v=17").then(app => app.loadDeck()),
-        css.then(() => document.fonts.load("16px Kaipai")),
-        background.decode()
-      ]);
+      await Promise.all([import("./app.js?v=21").then(app => app.loadDeck()), css]);
+      navigator.serviceWorker?.controller?.postMessage({type:"cache-extras"});
       document.getElementById("launch").hidden = true;
       document.documentElement.classList.remove("starting");
     } catch (error) {
