@@ -1,6 +1,7 @@
-import { createRoundStore, roundKey } from "./storage.js?v=21";
-import { createLibrary } from "./library.js?v=21";
-import { createDeckPicker, createCatalog, cardFor } from "./deck.js?v=21";
+import { createRoundStore, roundKey } from "./storage.js?v=22";
+import { createLibrary } from "./library.js?v=22";
+import { createDeckPicker, createCatalog, cardFor } from "./deck.js?v=22";
+import { preparePoseSheet, renderPose } from "./poses.js?v=22";
 
 const byId = (id) => document.getElementById(id);
 const drawButton = byId("draw");
@@ -120,10 +121,19 @@ function goBack() {
   returning = true;
   history.back();
 }
-function openSheet(id) {
+function showSheet(id) {
+  // A forward navigation can revisit a diagram after a flip or a reshuffle.
+  if (id === "pose-sheet" && (main.dataset.screen !== "game" ||
+      history.state.cardId !== round.order[round.cursor-1] || !preparePoseSheet())) {
+    goBack();
+    return;
+  }
   if (main.dataset.screen === "game") pauseTimer();
-  history.pushState({...history.state, sheet:id}, "");
   byId(id).showModal();
+}
+function openSheet(id, state) {
+  history.pushState({...history.state, ...state, sheet:id}, "");
+  showSheet(id);
 }
 function confirmAction(title, description, action, onConfirm) {
   byId("confirm-title").textContent = title;
@@ -152,7 +162,7 @@ window.addEventListener("popstate", event => {
   depth = nextDepth;
   if (main.dataset.screen !== screen) displayScreen(screen, direction);
   else if (screen === "game") setImmersive(!!event.state?.immersive);
-  if (event.state?.sheet && !byId(event.state.sheet).open) byId(event.state.sheet).showModal();
+  if (event.state?.sheet && !byId(event.state.sheet).open) showSheet(event.state.sheet);
 });
 function setImmersive(enabled) {
   if (main.classList.contains("immersive") === enabled) return;
@@ -395,6 +405,7 @@ function render(card, savedTime) {
   byId("card-title").hidden = !!card;
   byId("kind").textContent = types[card?.type] ?? "";
   byId("card-text").textContent = text;
+  renderPose(card?.pose);
   drawButton.textContent = !card ? "翻开卡牌" : round.cursor < round.order.length ? "翻下一张" : "重新洗牌";
   byId("flip").hidden = !!card;
   cardView.dataset.kind = card?.type ?? "";
@@ -500,6 +511,10 @@ byId("flip").addEventListener("click", event => {
   // Captured mouse drags can synthesize a click even after leaving the card.
   // Keyboard and assistive activations have no pointer click count.
   if (!dragged || event.detail === 0) moveCard(1, 1);
+});
+byId("pose-open").addEventListener("click", event => {
+  if ((dragged && event.detail !== 0) || syncRound() || !round) return;
+  openSheet("pose-sheet", {cardId:round.order[round.cursor-1]});
 });
 byId("undo").addEventListener("click", () => moveCard(-1, -1));
 
@@ -609,7 +624,7 @@ installButton.addEventListener("click", async () => {
 });
 
 export async function loadDeck() {
-  const response = await fetch("./cards-cn.json?v=21");
+  const response = await fetch("./cards-cn.json?v=22");
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const data = await response.json();
   catalog = createCatalog(data);

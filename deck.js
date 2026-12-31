@@ -16,6 +16,7 @@ export function createCatalog(data) {
       const pair = card.text2 ? {
         ...card, textFree: card.text2, pick: null, allin: false,
         np: card.allin || card.pick ? 2 : card.np,
+        pose: card.pose2 ?? card.pose,
         duration: card.duration2 ?? card.duration,
         requires: card.requires2 ?? card.requires,
       } : card;

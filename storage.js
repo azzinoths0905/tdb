@@ -1,4 +1,4 @@
-import { cardFor } from "./deck.js?v=21";
+import { cardFor } from "./deck.js?v=22";
 
 // Permanent card IDs start at the exact v20 positions. Never renumber or reuse
 // an ID when the source file is reordered, so version 3 saves stay readable.

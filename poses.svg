@@ -1,0 +1,2089 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" stroke-linecap="round" stroke-linejoin="round" xml:lang="zh-CN">
+  <!-- Use poses.svg#name to display one diagram. Common figures live in defs. -->
+  <style>.pose { display: none } .pose:target { display: inline }</style>
+  <defs>
+    <linearGradient id="moon" x1="0" x2=".9" y1=".1" y2=".85">
+      <stop offset="0" stop-color="#fff0d0"/>
+      <stop offset="0.5" stop-color="#ffcab9"/>
+      <stop offset="1" stop-color="#d6afe9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffcda1" stop-opacity=".22"/>
+      <stop offset="0.5" stop-color="#f4b0b0" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#f4b0b0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#efd6eb" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#efc0eb" stop-opacity=".58"/>
+      <stop offset="0.5" stop-color="#ffe3be" stop-opacity=".7"/>
+      <stop offset="0.75" stop-color="#efc0eb" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#efd6eb" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="face0" x1="0" y1=".2" x2=".4" y2="1">
+      <stop offset="0" stop-color="#784c56"/>
+      <stop offset="0.5" stop-color="#5a3b4b"/>
+      <stop offset="1" stop-color="#3e2b43"/>
+    </linearGradient>
+    <linearGradient id="hair0" x1="0" y1="0" x2=".9" y2=".9">
+      <stop offset="0" stop-color="#4e3549"/>
+      <stop offset="0.5" stop-color="#3e2b43"/>
+      <stop offset="1" stop-color="#2b213b"/>
+    </linearGradient>
+    <linearGradient id="shirt0" x1=".2" y1="0" x2=".64" y2="1">
+      <stop offset="0" stop-color="#784c56"/>
+      <stop offset="0.5" stop-color="#5a3b4b"/>
+      <stop offset="1" stop-color="#3e2b43"/>
+    </linearGradient>
+    <linearGradient id="jeans0" x1=".4" y1="0" x2=".58" y2="1">
+      <stop offset="0" stop-color="#5a3b4b"/>
+      <stop offset="0.5" stop-color="#3e2b43"/>
+      <stop offset="1" stop-color="#2b243b"/>
+    </linearGradient>
+    <linearGradient id="distant0" x1="0" y1=".1" x2=".2" y2="1">
+      <stop offset="0" stop-color="#3e2b43"/>
+      <stop offset="0.5" stop-color="#5a3b4b"/>
+      <stop offset="1" stop-color="#3e2b43"/>
+    </linearGradient>
+    <radialGradient id="shadow0" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f8c19e" stop-opacity=".26"/>
+      <stop offset="0.5" stop-color="#ffab91" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#ffab91" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="face1" x1="0" y1=".2" x2=".4" y2="1">
+      <stop offset="0" stop-color="#56477b"/>
+      <stop offset="0.5" stop-color="#463759"/>
+      <stop offset="1" stop-color="#372c4e"/>
+    </linearGradient>
+    <linearGradient id="hair1" x1="0" y1="0" x2=".9" y2=".9">
+      <stop offset="0" stop-color="#41365b"/>
+      <stop offset="0.5" stop-color="#372c4e"/>
+      <stop offset="1" stop-color="#2b213b"/>
+    </linearGradient>
+    <linearGradient id="shirt1" x1=".2" y1="0" x2=".64" y2="1">
+      <stop offset="0" stop-color="#56477b"/>
+      <stop offset="0.5" stop-color="#463759"/>
+      <stop offset="1" stop-color="#372c4e"/>
+    </linearGradient>
+    <linearGradient id="jeans1" x1=".4" y1="0" x2=".58" y2="1">
+      <stop offset="0" stop-color="#463759"/>
+      <stop offset="0.5" stop-color="#372c4e"/>
+      <stop offset="1" stop-color="#2b243b"/>
+    </linearGradient>
+    <linearGradient id="distant1" x1="0" y1=".1" x2=".2" y2="1">
+      <stop offset="0" stop-color="#372c4e"/>
+      <stop offset="0.5" stop-color="#463759"/>
+      <stop offset="1" stop-color="#372c4e"/>
+    </linearGradient>
+    <radialGradient id="shadow1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d3aeff" stop-opacity=".26"/>
+      <stop offset="0.5" stop-color="#c1a3f4" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#c1a3f4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="face2" x1="0" y1=".2" x2=".4" y2="1">
+      <stop offset="0" stop-color="#704966"/>
+      <stop offset="0.5" stop-color="#51354e"/>
+      <stop offset="1" stop-color="#412e4b"/>
+    </linearGradient>
+    <linearGradient id="hair2" x1="0" y1="0" x2=".9" y2=".9">
+      <stop offset="0" stop-color="#513650"/>
+      <stop offset="0.5" stop-color="#412e4b"/>
+      <stop offset="1" stop-color="#2b213b"/>
+    </linearGradient>
+    <linearGradient id="shirt2" x1=".2" y1="0" x2=".64" y2="1">
+      <stop offset="0" stop-color="#704966"/>
+      <stop offset="0.5" stop-color="#51354e"/>
+      <stop offset="1" stop-color="#412e4b"/>
+    </linearGradient>
+    <linearGradient id="jeans2" x1=".4" y1="0" x2=".58" y2="1">
+      <stop offset="0" stop-color="#51354e"/>
+      <stop offset="0.5" stop-color="#412e4b"/>
+      <stop offset="1" stop-color="#2b243b"/>
+    </linearGradient>
+    <linearGradient id="distant2" x1="0" y1=".1" x2=".2" y2="1">
+      <stop offset="0" stop-color="#412e4b"/>
+      <stop offset="0.5" stop-color="#51354e"/>
+      <stop offset="1" stop-color="#412e4b"/>
+    </linearGradient>
+    <radialGradient id="shadow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ecb0e6" stop-opacity=".26"/>
+      <stop offset="0.5" stop-color="#ffaed1" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#ffaed1" stop-opacity="0"/>
+    </radialGradient>
+
+    <g id="crescent">
+      <ellipse cx="0" cy="0" rx="50" ry="50" fill="url(#glow)"/>
+      <path d="M4 -20 A21 21 0 1 0 20 7 A17 17 0 0 1 4 -20Z" fill="url(#moon)"/>
+      <g transform="translate(12 -8) scale(6.4)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#fff0d7"/>
+      </g>
+      <g opacity="0.84">
+        <g transform="rotate(-26)">
+          <path d="M-21 -8 C-46 -5 -48 12 -2 11 C49 10 50 -8 19 -9" fill="none" stroke="#ffd5dc" stroke-width="1.65"/>
+        </g>
+      </g>
+      <g transform="translate(32 -14) scale(4.2)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#fff0d7"/>
+      </g>
+    </g>
+
+    <g id="role-me">
+      <ellipse cx="0" cy="0" rx="35" ry="34" fill="url(#shadow0)"/>
+      <ellipse cx="0" cy="0" rx="23" ry="23" fill="#322642" stroke="#ffdfbf" stroke-width="1.85"/>
+      <text x="0" y="8.1" fill="#fff3d5" font-family="'Songti SC','STSong','Noto Serif CJK SC',serif" font-size="25" font-weight="650" text-anchor="middle">你</text>
+    </g>
+
+    <g id="pad-me">
+      <ellipse cx="0" cy="0" rx="98.55" ry="15.3" fill="url(#shadow0)"/>
+      <g opacity="0.58">
+        <ellipse cx="0" cy="0" rx="73" ry="9" fill="none" stroke="#de9faa" stroke-width="1.4"/>
+      </g>
+      <g opacity="0.64">
+        <ellipse cx="0" cy="0" rx="58.4" ry="4.5" fill="#3e2b43"/>
+      </g>
+    </g>
+
+    <g id="head-me">
+      <path d="M-19 1 Q-19 -24 4 -23 Q24 -23 23 -4 L22 0 L27 7 L22 9 L21 13 L20 15 L20 21 L15 25 L8 24 L9 34 Q-1 39 -21 29 L-17 19Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.45"/>
+      <g opacity="0.96">
+        <path d="M11 3 L16 4 M17 13 L20 13 M8 24 L-3 17 M-5 5 Q-10 -1 -9 7 L-6 9" fill="none" stroke="#f9bfa9" stroke-width="1.725"/>
+      </g>
+      <path d="M9 -2 L18 -1" fill="none" stroke="#ffdfbf" stroke-width="2.967"/>
+      <path d="M-17 13 Q-25 8 -24 -9 Q-26 -23 -9 -29 L-14 -33 Q-6 -35 4 -31 Q18 -34 25 -29 L27 -32 Q33 -16 19 -12 L6 -12 L3 -4 L0 -2 L-1 4 L-5 3 Q-7 -5 -12 3 L-11 11Z" fill="url(#hair0)" stroke="#ffdfbf" stroke-width="3.243"/>
+      <g opacity="0.9">
+        <path d="M7 -21 Q17 -17 25 -25 M-11 -17 Q-4 -24 11 -26 M-19 -7 L-11 -10 M-18 -2 L-13 -4" fill="none" stroke="#f9bfa9" stroke-width="1.8285000000000002"/>
+      </g>
+      <g opacity="0.86">
+        <path d="M-3 10 L10 18 L19 16 L18 21 L14 23 L6 22 L-4 16Z" fill="#3e2b43"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M14 19 L13 21 M8 17 L7 19 M2 14 L1 16" fill="none" stroke="#f9bfa9" stroke-width="1.4835"/>
+      </g>
+    </g>
+
+    <g id="stand-me">
+      <use href="#standing-far"/>
+      <use href="#standing-base"/>
+      <use href="#standing-shirt"/>
+      <use href="#head-me"/>
+      <use href="#standing-arm"/>
+    </g>
+
+    <g id="role-a">
+      <ellipse cx="0" cy="0" rx="35" ry="34" fill="url(#shadow1)"/>
+      <ellipse cx="0" cy="0" rx="23" ry="23" fill="#322642" stroke="#ead8ff" stroke-width="1.85"/>
+      <text x="0" y="9" fill="#fcf0ff" font-family="'Baskerville','Times New Roman',serif" font-size="28" font-weight="650" text-anchor="middle">A</text>
+    </g>
+
+    <g id="pad-a">
+      <ellipse cx="0" cy="0" rx="98.55" ry="15.3" fill="url(#shadow1)"/>
+      <g opacity="0.58">
+        <ellipse cx="0" cy="0" rx="73" ry="9" fill="none" stroke="#b39bd9" stroke-width="1.4"/>
+      </g>
+      <g opacity="0.64">
+        <ellipse cx="0" cy="0" rx="58.4" ry="4.5" fill="#372c4e"/>
+      </g>
+    </g>
+
+    <g id="head-a">
+      <path d="M-19 1 Q-19 -24 4 -23 Q24 -23 23 -4 L22 0 L27 7 L22 9 L21 13 L20 15 L20 21 L15 25 L8 24 L9 34 Q-1 39 -21 29 L-17 19Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.45"/>
+      <g opacity="0.96">
+        <path d="M11 3 L16 4 M17 13 L20 13 M8 24 L-3 17 M-5 5 Q-10 -1 -9 7 L-6 9" fill="none" stroke="#d5b9f5" stroke-width="1.725"/>
+      </g>
+      <path d="M9 -2 L18 -1" fill="none" stroke="#ead8ff" stroke-width="2.967"/>
+      <path d="M-16 12 Q-26 4 -24 -9 L-26 -14 L-22 -12 Q-21 -25 -10 -28 Q3 -35 18 -27 L24 -28 Q30 -17 17 -11 L12 -15 Q9 -10 1 -8 L-2 2 L-5 2 Q-8 -6 -12 3 L-10 10Z" fill="url(#hair1)" stroke="#ead8ff" stroke-width="3.243"/>
+      <g opacity="0.9">
+        <path d="M-15 -14 Q-7 -23 6 -23 M-8 -11 Q3 -13 9 -20 M-20 -4 L-14 -6 M16 -22 L20 -19" fill="none" stroke="#d5b9f5" stroke-width="1.8285000000000002"/>
+      </g>
+    </g>
+
+    <g id="stand-a">
+      <path d="M11 30 Q35 31 42 51 L47 73 L45 85 Q54 102 53 120 L55 135 Q60 148 55 154 L50 160 Q45 162 42 158 L42 149 Q35 150 38 140 L39 133 Q32 117 29 99 L18 77Z" fill="url(#distant1)" stroke="#b39bd9" stroke-width="2.9325"/>
+      <g opacity="0.85">
+        <path d="M27 76 L47 70 M34 70 L45 66 M40 132 L52 132 M48 146 L45 155 M34 91 L40 90" fill="none" stroke="#b39bd9" stroke-width="2.001"/>
+      </g>
+      <path d="M-8 114 L24 113 Q29 130 29 149 L34 186 Q43 209 37 233 L39 253 Q42 258 54 261 Q62 264 59 269 Q56 272 25 271 Q17 271 17 264 L19 253 C18 220 10 217 10 193 L-8 148Z" fill="url(#distant1)" stroke="#b39bd9" stroke-width="2.9325"/>
+      <g opacity="0.85">
+        <path d="M18 252 Q29 255 35 250 M18 260 L24 262 M21 192 L28 191 M27 226 L30 248 M37 261 L46 264" fill="none" stroke="#b39bd9" stroke-width="1.8975000000000002"/>
+      </g>
+      <path d="M-28 109 L22 107 L25 131 L9 145 Q6 176 -2 198 Q-3 225 -19 255 L-42 252 Q-37 238 -36 223 Q-35 208 -30 194 L-32 148 Q-34 126 -28 109Z" fill="url(#jeans1)" stroke="#ead8ff" stroke-width="3.45"/>
+      <g opacity="0.16">
+        <path d="M-23 191 Q-21 162 -26 139 L-18 118 Q-10 139 -16 193Z" fill="#d3aeff"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M-30 137 L-14 142 L-6 127 M-16 150 L-13 184 M-4 129 Q10 131 14 118 M9 145 L13 135 M-21 189 L-10 195 M-28 196 L-21 203 M-35 247 L-20 250 M-19 207 Q-19 223 -27 239" fill="none" stroke="#d5b9f5" stroke-width="1.7940000000000003"/>
+      </g>
+      <path d="M-38 252 L-20 254 Q-19 261 -6 268 Q3 271 1 276 Q1 280 -37 278 Q-45 277 -41 267Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.45"/>
+      <g opacity="0.9">
+        <path d="M-33 260 L-39 266 M-10 270 L-3 275" fill="none" stroke="#d5b9f5" stroke-width="1.656"/>
+      </g>
+      <path d="M-16 26 L-31 30 Q-48 32 -43 56 L-33 91 L-32 117 Q-9 122 27 117 L26 91 Q37 65 32 49 L24 35 L9 29Z" fill="url(#shirt1)" stroke="#ead8ff" stroke-width="3.45"/>
+      <g opacity="0.2">
+        <path d="M-29 40 Q-24 28 -5 30 Q6 31 18 44 L-3 39Z" fill="#d3aeff"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M-21 31 Q-5 45 14 37 M-13 109 L9 103 M3 112 L19 109 M5 77 L28 73 M24 57 L26 65" fill="none" stroke="#d5b9f5" stroke-width="1.8285000000000002"/>
+      </g>
+      <use href="#head-a"/>
+      <g opacity="0.9">
+        <path d="M-15 28 Q-1 37 6 35" fill="none" stroke="#d5b9f5" stroke-width="1.8285000000000002"/>
+      </g>
+      <path d="M-47 62 Q-54 79 -52 96 Q-59 107 -59 130 L-62 143 Q-63 152 -58 158 Q-53 164 -49 161 L-48 151 Q-42 155 -42 145 L-43 137 Q-31 118 -32 99 L-15 62Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.45"/>
+      <g opacity="0.9">
+        <path d="M-54 132 Q-49 135 -43 135 M-56 145 L-54 156 M-48 144 L-48 151 M-46 95 L-39 96 M-41 104 L-48 121" fill="none" stroke="#d5b9f5" stroke-width="1.656"/>
+      </g>
+      <path d="M-14 62 Q-5 37 -24 33 Q-43 28 -49 47 L-55 68 L-19 80Z" fill="url(#shirt1)" stroke="#ead8ff" stroke-width="3.45"/>
+      <g opacity="0.9">
+        <path d="M-50 63 L-19 74 M-41 48 Q-38 40 -30 38 M-20 54 L-26 61" fill="none" stroke="#d5b9f5" stroke-width="1.8285000000000002"/>
+      </g>
+    </g>
+
+    <g id="role-b">
+      <ellipse cx="0" cy="0" rx="35" ry="34" fill="url(#shadow2)"/>
+      <ellipse cx="0" cy="0" rx="23" ry="23" fill="#322642" stroke="#ffdae8" stroke-width="1.85"/>
+      <text x="0" y="9" fill="#fff1f5" font-family="'Baskerville','Times New Roman',serif" font-size="28" font-weight="650" text-anchor="middle">B</text>
+    </g>
+
+    <g id="pad-b">
+      <ellipse cx="0" cy="0" rx="98.55" ry="15.3" fill="url(#shadow2)"/>
+      <g opacity="0.58">
+        <ellipse cx="0" cy="0" rx="73" ry="9" fill="none" stroke="#d995c0" stroke-width="1.4"/>
+      </g>
+      <g opacity="0.64">
+        <ellipse cx="0" cy="0" rx="58.4" ry="4.5" fill="#412e4b"/>
+      </g>
+    </g>
+
+    <g id="head-b">
+      <path d="M-19 1 Q-19 -24 4 -23 Q24 -23 23 -4 L22 0 L27 7 L22 9 L21 13 L20 15 L20 21 L15 25 L8 24 L9 34 Q-1 39 -21 29 L-17 19Z" fill="url(#face2)" stroke="#ffdae8" stroke-width="3.45"/>
+      <g opacity="0.96">
+        <path d="M11 3 L16 4 M17 13 L20 13 M8 24 L-3 17 M-5 5 Q-10 -1 -9 7 L-6 9" fill="none" stroke="#f4bfdc" stroke-width="1.725"/>
+      </g>
+      <path d="M9 -2 L18 -1" fill="none" stroke="#ffdae8" stroke-width="2.967"/>
+      <path d="M-17 13 L-23 5 L-24 -10 Q-24 -29 -3 -30 Q23 -30 23 -15 L21 -10 L0 -12 L-4 1 Q-9 -5 -13 2 L-11 10Z" fill="url(#hair2)" stroke="#ffdae8" stroke-width="3.243"/>
+      <g opacity="0.9">
+        <path d="M-14 -16 L-9 -19 M-7 -21 L-4 -23 M-19 -4 L-14 -5" fill="none" stroke="#f4bfdc" stroke-width="1.7940000000000003"/>
+      </g>
+      <path d="M-3 3 Q2 10 10 12 L11 17 L20 16 L20 22 L15 26 L5 25 L-8 16 L-8 10Z" fill="url(#hair2)" stroke="#ffdae8" stroke-width="2.1735"/>
+      <g opacity="0.9">
+        <path d="M0 14 L5 18 M10 21 L15 21" fill="none" stroke="#f4bfdc" stroke-width="1.3800000000000001"/>
+      </g>
+    </g>
+
+    <g id="stand-b">
+      <path d="M11 30 Q35 31 42 51 L47 73 L45 85 Q54 102 53 120 L55 135 Q60 148 55 154 L50 160 Q45 162 42 158 L42 149 Q35 150 38 140 L39 133 Q32 117 29 99 L18 77Z" fill="url(#distant2)" stroke="#d995c0" stroke-width="2.9325"/>
+      <g opacity="0.85">
+        <path d="M27 76 L47 70 M34 70 L45 66 M40 132 L52 132 M48 146 L45 155 M34 91 L40 90" fill="none" stroke="#d995c0" stroke-width="2.001"/>
+      </g>
+      <path d="M-8 114 L24 113 Q29 130 29 149 L34 186 Q43 209 37 233 L39 253 Q42 258 54 261 Q62 264 59 269 Q56 272 25 271 Q17 271 17 264 L19 253 C18 220 10 217 10 193 L-8 148Z" fill="url(#distant2)" stroke="#d995c0" stroke-width="2.9325"/>
+      <g opacity="0.85">
+        <path d="M18 252 Q29 255 35 250 M18 260 L24 262 M21 192 L28 191 M27 226 L30 248 M37 261 L46 264" fill="none" stroke="#d995c0" stroke-width="1.8975000000000002"/>
+      </g>
+      <path d="M-28 109 L22 107 L25 131 L9 145 Q6 176 -2 198 Q-3 225 -19 255 L-42 252 Q-37 238 -36 223 Q-35 208 -30 194 L-32 148 Q-34 126 -28 109Z" fill="url(#jeans2)" stroke="#ffdae8" stroke-width="3.45"/>
+      <g opacity="0.16">
+        <path d="M-23 191 Q-21 162 -26 139 L-18 118 Q-10 139 -16 193Z" fill="#ecb0e6"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M-30 137 L-14 142 L-6 127 M-16 150 L-13 184 M-4 129 Q10 131 14 118 M9 145 L13 135 M-21 189 L-10 195 M-28 196 L-21 203 M-35 247 L-20 250 M-19 207 Q-19 223 -27 239" fill="none" stroke="#f4bfdc" stroke-width="1.7940000000000003"/>
+      </g>
+      <path d="M-38 252 L-20 254 Q-19 261 -6 268 Q3 271 1 276 Q1 280 -37 278 Q-45 277 -41 267Z" fill="url(#face2)" stroke="#ffdae8" stroke-width="3.45"/>
+      <g opacity="0.9">
+        <path d="M-33 260 L-39 266 M-10 270 L-3 275" fill="none" stroke="#f4bfdc" stroke-width="1.656"/>
+      </g>
+      <path d="M-16 26 L-31 30 Q-48 32 -43 56 L-33 91 L-32 117 Q-9 122 27 117 L26 91 Q37 65 32 49 L24 35 L9 29Z" fill="url(#shirt2)" stroke="#ffdae8" stroke-width="3.45"/>
+      <g opacity="0.2">
+        <path d="M-29 40 Q-24 28 -5 30 Q6 31 18 44 L-3 39Z" fill="#ecb0e6"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M-21 31 Q-5 45 14 37 M-13 109 L9 103 M3 112 L19 109 M5 77 L28 73 M24 57 L26 65" fill="none" stroke="#f4bfdc" stroke-width="1.8285000000000002"/>
+      </g>
+      <use href="#head-b"/>
+      <g opacity="0.9">
+        <path d="M-15 28 Q-1 37 6 35" fill="none" stroke="#f4bfdc" stroke-width="1.8285000000000002"/>
+      </g>
+      <path d="M-47 62 Q-54 79 -52 96 Q-59 107 -59 130 L-62 143 Q-63 152 -58 158 Q-53 164 -49 161 L-48 151 Q-42 155 -42 145 L-43 137 Q-31 118 -32 99 L-15 62Z" fill="url(#face2)" stroke="#ffdae8" stroke-width="3.45"/>
+      <g opacity="0.9">
+        <path d="M-54 132 Q-49 135 -43 135 M-56 145 L-54 156 M-48 144 L-48 151 M-46 95 L-39 96 M-41 104 L-48 121" fill="none" stroke="#f4bfdc" stroke-width="1.656"/>
+      </g>
+      <path d="M-14 62 Q-5 37 -24 33 Q-43 28 -49 47 L-55 68 L-19 80Z" fill="url(#shirt2)" stroke="#ffdae8" stroke-width="3.45"/>
+      <g opacity="0.9">
+        <path d="M-50 63 L-19 74 M-41 48 Q-38 40 -30 38 M-20 54 L-26 61" fill="none" stroke="#f4bfdc" stroke-width="1.8285000000000002"/>
+      </g>
+    </g>
+
+    <g id="side-me">
+      <path d="M329 62 Q349 48 381 51 L444 44 Q463 38 495 41 L535 39 Q551 29 557 40 L570 83 Q571 92 565 94 L556 94 Q549 93 543 74 L535 65 L468 75 Q437 83 420 82 L351 88Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="3.23"/>
+      <g opacity="0.85">
+        <path d="M522 40 L526 66 M529 40 L535 65 M449 51 Q440 53 437 61 M545 48 Q558 64 561 82 M561 88 H569" fill="none" stroke="#de9faa" stroke-width="2.2039999999999997"/>
+      </g>
+      <path d="M213 63 L125 14 Q107 4 97 16 Q68 54 66 97 Q64 109 79 120 L106 135 Q119 139 132 135 Q141 132 137 126 L126 120 L112 112 L95 101 Q100 73 117 46 L188 89Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="3.23"/>
+      <g opacity="0.85">
+        <path d="M92 40 L108 31 M68 96 Q76 100 86 99 M156 37 L147 49 M93 118 Q105 126 130 131 M83 110 Q105 117 111 123" fill="none" stroke="#de9faa" stroke-width="2.2039999999999997"/>
+      </g>
+      <path d="M153 60 L193 55 L197 105 L152 105Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M161 75 Q177 89 188 85" fill="none" stroke="#f9bfa9" stroke-width="2.09"/>
+      </g>
+      <path d="M182 53 Q203 36 240 47 Q273 57 308 53 L316 109 C283 111 264 120 229 117 Q195 124 182 105 Q195 82 182 57Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.8"/>
+      <g opacity="0.16">
+        <path d="M191 56 Q218 48 239 55 Q260 60 277 59 Q240 65 221 61Z" fill="#f8c19e"/>
+      </g>
+      <g opacity="0.56">
+        <path d="M228 106 Q262 112 302 94 L300 105 Q262 115 233 112Z" fill="#3e2b43"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M189 56 Q201 70 188 99 M247 109 Q274 105 291 97 M275 95 L294 86 M248 66 L261 63" fill="none" stroke="#f9bfa9" stroke-width="2.014"/>
+      </g>
+      <path d="M304 54 Q339 44 363 55 C386 64 415 101 438 121 Q466 105 493 104 L520 99 L531 126 Q484 148 453 156 Q430 164 415 155 L355 121 Q335 110 309 109 Q314 85 304 54Z" fill="url(#jeans0)" stroke="#ffdfbf" stroke-width="3.8"/>
+      <g opacity="0.19">
+        <path d="M352 55 C389 65 401 99 427 119 L416 119 Q379 77 352 55Z" fill="#f8c19e"/>
+      </g>
+      <g opacity="0.56">
+        <path d="M337 103 C372 105 404 143 435 146 L457 139 L444 156 Q428 160 416 153 L359 121Z" fill="#3e2b43"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M314 53 Q324 79 320 107 M352 64 Q379 73 384 90 M328 103 Q341 107 360 100 M437 122 L429 131 M420 144 Q432 153 443 146 M513 103 L522 128 M505 104 L514 131" fill="none" stroke="#f9bfa9" stroke-width="1.976"/>
+      </g>
+      <path d="M518 101 L530 97 Q541 92 543 105 Q545 125 558 147 Q562 157 550 158 Q542 158 537 148 L527 132 L518 127 Q525 114 518 101Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M531 112 C532 125 547 139 547 149 M553 144 Q556 150 552 156" fill="none" stroke="#f9bfa9" stroke-width="2.014"/>
+      </g>
+      <path d="M139 53 L163 66 L173 83 L179 103 L175 112 L163 113 L157 116 L151 114 L147 121 Q144 125 140 119 L133 114 Q113 114 105 100 L98 75Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.8"/>
+      <g opacity="0.77">
+        <path d="M153 82 Q167 89 171 82 L177 103 L174 110 L162 111 L157 107 L165 104 L166 98Z" fill="#3e2b43"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M132 107 L135 102 L139 101 M153 108 L155 104 M166 95 L164 93 M147 86 Q149 80 152 86" fill="none" stroke="#f9bfa9" stroke-width="2.014"/>
+      </g>
+      <path d="M124 104 Q126 95 135 92" fill="none" stroke="#ffdfbf" stroke-width="3.306"/>
+      <g opacity="0.9">
+        <path d="M170 106 L172 104 M168 100 L170 98 M165 106 L167 104" fill="none" stroke="#f9bfa9" stroke-width="1.748"/>
+      </g>
+      <path d="M118 111 Q115 122 98 120 L101 116 Q89 114 86 103 L90 103 Q81 93 86 78 L81 80 Q84 54 111 47 L109 43 Q129 42 143 47 L158 57 L167 77 L159 85 L155 88 Q155 76 145 77 Q138 80 141 87 L134 87 L125 82 L111 88 Q110 97 118 111Z" fill="url(#hair0)" stroke="#ffdfbf" stroke-width="3.5719999999999996"/>
+      <g opacity="0.9">
+        <path d="M97 109 Q86 85 111 65 M97 79 Q112 55 133 56 M101 98 Q101 85 113 78 M135 64 L147 60 M142 68 L152 65 M144 83 Q149 80 150 86" fill="none" stroke="#f9bfa9" stroke-width="1.9"/>
+      </g>
+      <path d="M195 118 L207 135 Q182 139 173 149 Q153 160 148 157 L132 155 C125 155 119 159 113 163 L97 173 Q92 179 101 179 L103 182 Q121 183 133 178 L153 175 Q205 175 235 161 Q251 156 244 137 L235 109Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.8"/>
+      <g opacity="0.16">
+        <path d="M185 158 Q202 147 225 149 Q197 156 185 158Z" fill="#f8c19e"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M208 136 Q217 135 223 138 M230 148 Q229 156 220 159 M153 160 L152 170 M121 162 L119 168 L100 177 M134 163 L120 174 L105 178 M134 171 L124 176 L114 180 M169 162 Q180 158 197 154" fill="none" stroke="#f9bfa9" stroke-width="1.7859999999999998"/>
+      </g>
+      <path d="M189 114 Q175 88 186 71 C197 56 216 60 224 71 Q236 86 242 112 L199 130Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M194 120 L234 104 M192 92 Q191 78 204 75 M225 95 L219 105" fill="none" stroke="#f9bfa9" stroke-width="2.09"/>
+      </g>
+      <g opacity="0.21">
+        <path d="M190 80 Q199 63 211 72 Q199 71 190 97Z" fill="#f8c19e"/>
+      </g>
+    </g>
+
+    <g id="side-a">
+      <path d="M329 62 Q349 48 381 51 L444 44 Q463 38 495 41 L535 39 Q551 29 557 40 L570 83 Q571 92 565 94 L556 94 Q549 93 543 74 L535 65 L468 75 Q437 83 420 82 L351 88Z" fill="url(#distant1)" stroke="#b39bd9" stroke-width="3.23"/>
+      <g opacity="0.85">
+        <path d="M522 40 L526 66 M529 40 L535 65 M449 51 Q440 53 437 61 M545 48 Q558 64 561 82 M561 88 H569" fill="none" stroke="#b39bd9" stroke-width="2.2039999999999997"/>
+      </g>
+      <path d="M213 63 L125 14 Q107 4 97 16 Q68 54 66 97 Q64 109 79 120 L106 135 Q119 139 132 135 Q141 132 137 126 L126 120 L112 112 L95 101 Q100 73 117 46 L188 89Z" fill="url(#distant1)" stroke="#b39bd9" stroke-width="3.23"/>
+      <g opacity="0.85">
+        <path d="M92 40 L108 31 M68 96 Q76 100 86 99 M156 37 L147 49 M93 118 Q105 126 130 131 M83 110 Q105 117 111 123" fill="none" stroke="#b39bd9" stroke-width="2.2039999999999997"/>
+      </g>
+      <path d="M153 60 L193 55 L197 105 L152 105Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M161 75 Q177 89 188 85" fill="none" stroke="#d5b9f5" stroke-width="2.09"/>
+      </g>
+      <path d="M182 53 Q203 36 240 47 Q273 57 308 53 L316 109 C283 111 264 120 229 117 Q195 124 182 105 Q195 82 182 57Z" fill="url(#shirt1)" stroke="#ead8ff" stroke-width="3.8"/>
+      <g opacity="0.16">
+        <path d="M191 56 Q218 48 239 55 Q260 60 277 59 Q240 65 221 61Z" fill="#d3aeff"/>
+      </g>
+      <g opacity="0.56">
+        <path d="M228 106 Q262 112 302 94 L300 105 Q262 115 233 112Z" fill="#372c4e"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M189 56 Q201 70 188 99 M247 109 Q274 105 291 97 M275 95 L294 86 M248 66 L261 63" fill="none" stroke="#d5b9f5" stroke-width="2.014"/>
+      </g>
+      <path d="M304 54 Q339 44 363 55 C386 64 415 101 438 121 Q466 105 493 104 L520 99 L531 126 Q484 148 453 156 Q430 164 415 155 L355 121 Q335 110 309 109 Q314 85 304 54Z" fill="url(#jeans1)" stroke="#ead8ff" stroke-width="3.8"/>
+      <g opacity="0.19">
+        <path d="M352 55 C389 65 401 99 427 119 L416 119 Q379 77 352 55Z" fill="#d3aeff"/>
+      </g>
+      <g opacity="0.56">
+        <path d="M337 103 C372 105 404 143 435 146 L457 139 L444 156 Q428 160 416 153 L359 121Z" fill="#372c4e"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M314 53 Q324 79 320 107 M352 64 Q379 73 384 90 M328 103 Q341 107 360 100 M437 122 L429 131 M420 144 Q432 153 443 146 M513 103 L522 128 M505 104 L514 131" fill="none" stroke="#d5b9f5" stroke-width="1.976"/>
+      </g>
+      <path d="M518 101 L530 97 Q541 92 543 105 Q545 125 558 147 Q562 157 550 158 Q542 158 537 148 L527 132 L518 127 Q525 114 518 101Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M531 112 C532 125 547 139 547 149 M553 144 Q556 150 552 156" fill="none" stroke="#d5b9f5" stroke-width="2.014"/>
+      </g>
+      <path d="M139 53 L163 66 L173 83 L179 103 L175 112 L163 113 L157 116 L151 114 L147 121 Q144 125 140 119 L133 114 Q113 114 105 100 L98 75Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.8"/>
+      <g opacity="0.23">
+        <path d="M153 82 Q167 89 171 82 L177 103 L174 110 L162 111 L157 107 L165 104 L166 98Z" fill="#372c4e"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M132 107 L135 102 L139 101 M153 108 L155 104 M166 95 L164 93 M147 86 Q149 80 152 86" fill="none" stroke="#d5b9f5" stroke-width="2.014"/>
+      </g>
+      <path d="M124 104 Q126 95 135 92" fill="none" stroke="#ead8ff" stroke-width="3.306"/>
+      <path d="M117 112 Q99 116 89 103 L94 104 Q86 96 87 80 Q87 57 108 50 L105 45 L128 44 Q149 46 157 60 L165 80 L158 86 L155 86 Q155 75 145 78 Q139 80 141 86 L132 85 L125 91 Q112 96 117 112Z" fill="url(#hair1)" stroke="#ead8ff" stroke-width="3.5719999999999996"/>
+      <g opacity="0.9">
+        <path d="M97 96 Q93 80 106 69 M104 84 Q114 69 126 65 M137 54 Q145 57 149 66 M144 84 Q147 79 152 87" fill="none" stroke="#d5b9f5" stroke-width="1.976"/>
+      </g>
+      <path d="M195 118 L207 135 Q182 139 173 149 Q153 160 148 157 L132 155 C125 155 119 159 113 163 L97 173 Q92 179 101 179 L103 182 Q121 183 133 178 L153 175 Q205 175 235 161 Q251 156 244 137 L235 109Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.8"/>
+      <g opacity="0.16">
+        <path d="M185 158 Q202 147 225 149 Q197 156 185 158Z" fill="#d3aeff"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M208 136 Q217 135 223 138 M230 148 Q229 156 220 159 M153 160 L152 170 M121 162 L119 168 L100 177 M134 163 L120 174 L105 178 M134 171 L124 176 L114 180 M169 162 Q180 158 197 154" fill="none" stroke="#d5b9f5" stroke-width="1.7859999999999998"/>
+      </g>
+      <path d="M189 114 Q175 88 186 71 C197 56 216 60 224 71 Q236 86 242 112 L199 130Z" fill="url(#shirt1)" stroke="#ead8ff" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M194 120 L234 104 M192 92 Q191 78 204 75 M225 95 L219 105" fill="none" stroke="#d5b9f5" stroke-width="2.09"/>
+      </g>
+      <g opacity="0.21">
+        <path d="M190 80 Q199 63 211 72 Q199 71 190 97Z" fill="#d3aeff"/>
+      </g>
+    </g>
+
+    <g id="torso">
+      <path d="M298 134 L286 141 Q278 150 277 169 L276 185 Q280 198 293 214 L297 244 Q327 247 364 231 L363 195 L355 151 Q348 127 328 130Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.65"/>
+      <g opacity="0.56">
+        <path d="M286 191 L320 228 L351 219 Q338 235 302 238 L302 217Z" fill="#3e2b43"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M281 186 L305 187 M288 141 Q303 154 328 136 M302 224 L323 216 M307 234 L338 224 M343 174 L349 205" fill="none" stroke="#f9bfa9" stroke-width="2.0075000000000003"/>
+      </g>
+    </g>
+
+    <g id="bent-arm">
+      <path d="M309 176 L354 171 Q356 195 351 211 Q354 230 340 236 L317 257 L296 275 L277 282 Q265 291 258 285 L255 281 Q251 277 258 272 L278 261 L287 252 Q300 230 316 218Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.65"/>
+      <g opacity="0.9">
+        <path d="M288 255 L296 270 M330 215 Q331 221 340 222 M315 232 L299 252 M274 272 L258 281 M279 275 L264 284 M282 269 L292 267" fill="none" stroke="#f9bfa9" stroke-width="1.898"/>
+      </g>
+      <g opacity="0.16">
+        <path d="M343 188 L342 216 L338 204 L337 185Z" fill="#f8c19e"/>
+      </g>
+      <path d="M302 172 C296 144 316 132 332 134 Q353 135 357 162 L360 183 L308 194Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.65"/>
+      <g opacity="0.9">
+        <path d="M307 187 L356 177 M309 159 Q313 144 326 142 M327 177 L315 170" fill="none" stroke="#f9bfa9" stroke-width="2.0075000000000003"/>
+      </g>
+    </g>
+
+    <g id="kneeling">
+      <path d="M307 227 L241 257 Q223 267 224 285 Q226 300 249 303 L352 299 L390 305 Q407 306 400 297 L388 289 L375 276 L338 275 L288 271 Q328 263 355 246 L347 219Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="3.1025"/>
+      <g opacity="0.85">
+        <path d="M242 269 Q230 278 237 293 M360 276 L357 295 M370 282 Q377 294 390 298" fill="none" stroke="#de9faa" stroke-width="2.117"/>
+      </g>
+      <path d="M292 151 C275 143 270 164 271 185 L266 214 L250 242 L237 251 L227 266 Q223 273 232 275 L241 272 L260 258 L275 250 L296 229 L308 186Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="3.1025"/>
+      <g opacity="0.85">
+        <path d="M244 246 L257 260 M267 216 L277 219 M271 186 L285 191 M232 269 L242 259" fill="none" stroke="#de9faa" stroke-width="2.117"/>
+      </g>
+      <path d="M305 222 L353 221 Q377 245 363 269 L316 296 Q361 298 380 301 L390 327 L275 332 C237 333 234 305 252 287 Q274 269 304 254 Q310 241 305 222Z" fill="url(#jeans0)" stroke="#ffdfbf" stroke-width="3.65"/>
+      <g opacity="0.56">
+        <path d="M307 289 L358 268 Q342 283 320 297 Q364 300 380 302 L382 310 Q347 306 303 311 L287 306Z" fill="#3e2b43"/>
+      </g>
+      <g opacity="0.18">
+        <path d="M283 272 L332 247 Q328 262 285 281 L259 289Z" fill="#f8c19e"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M273 284 Q295 274 305 275 M320 296 Q308 295 288 310 M283 310 Q291 301 296 300 M258 303 Q247 313 260 322 M278 325 L320 324 M371 303 L371 325 M345 255 Q349 265 356 264" fill="none" stroke="#f9bfa9" stroke-width="1.971"/>
+      </g>
+      <path d="M379 300 L390 296 Q402 288 409 301 L421 315 Q435 324 431 330 Q429 335 410 332 L382 328Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.65"/>
+      <g opacity="0.9">
+        <path d="M390 306 Q399 314 402 324 M418 321 Q423 326 422 332" fill="none" stroke="#f9bfa9" stroke-width="1.9345"/>
+      </g>
+      <use href="#torso"/>
+      <g transform="translate(305 106) rotate(-7) scale(-1.1 1.08)">
+        <use href="#head-me"/>
+      </g>
+      <use href="#bent-arm"/>
+    </g>
+
+    <g id="supporting">
+      <g>
+        <g transform="translate(-5 -13)">
+          <path d="M366 59 C342 62 331 87 326 109 L305 178 Q295 205 310 211 Q317 215 334 214 L436 213 Q449 213 465 214 L512 214 Q520 212 515 205 L499 199 C486 197 477 184 466 183 L449 188 C425 191 397 178 358 182 Q375 149 396 114 L409 73Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="3.2725"/>
+          <g opacity="0.85">
+            <path d="M325 196 Q332 185 355 183 M461 185 Q457 199 453 211 M497 201 L506 207 M310 183 Q305 199 313 204 M337 103 Q340 88 346 86" fill="none" stroke="#de9faa" stroke-width="2.233"/>
+          </g>
+        </g>
+        <g transform="translate(0 -13)">
+          <path d="M172 65 Q154 83 154 115 L148 136 Q139 153 135 170 L124 190 Q114 195 101 195 L77 201 Q63 206 74 210 L109 212 Q143 216 146 202 L150 190 Q175 163 178 140 L203 86 L191 63Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="3.2725"/>
+          <g opacity="0.85">
+            <path d="M75 206 L94 204 L109 204 M107 196 L121 201 M128 188 Q136 195 147 193 M154 134 L162 134 M169 141 Q158 148 155 162" fill="none" stroke="#de9faa" stroke-width="2.0405"/>
+          </g>
+        </g>
+      </g>
+      <g>
+        <path d="M159 47 C187 45 192 32 223 33 C266 34 282 54 326 51 L355 46 L366 104 Q332 115 294 114 C248 127 212 118 195 105 L159 95Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.85"/>
+        <g opacity="0.56">
+          <path d="M254 93 Q308 100 328 91 Q339 99 356 94 L359 101 Q317 113 280 109 L249 111Z" fill="#3e2b43"/>
+        </g>
+        <g opacity="0.72">
+          <path d="M266 51 Q284 60 305 61 M262 107 Q283 109 306 105 M311 102 L331 90 M338 55 Q343 61 344 71" fill="none" stroke="#f9bfa9" stroke-width="1.925"/>
+        </g>
+        <g opacity="0.21">
+          <path d="M200 47 Q237 34 277 51 L251 48 L274 54 Q242 46 213 55Z" fill="#f8c19e"/>
+        </g>
+        <path d="M340 50 C363 45 385 32 408 38 C436 45 443 69 437 103 C429 148 409 188 405 213 C447 201 483 218 514 221 L513 252 Q485 256 450 254 L388 258 Q356 259 354 239 Q353 228 359 213 C366 181 364 143 375 110 Q365 106 350 108 Q346 75 340 50Z" fill="url(#jeans0)" stroke="#ffdfbf" stroke-width="3.85"/>
+        <g opacity="0.15">
+          <path d="M398 40 C450 42 434 109 406 165 L420 109 Q431 76 419 64Z" fill="#f8c19e"/>
+        </g>
+        <g opacity="0.56">
+          <path d="M363 230 Q368 195 370 175 Q372 135 390 110 C390 144 385 166 380 181 L376 211 L384 225 Q370 222 363 230Z" fill="#3e2b43"/>
+        </g>
+        <g opacity="0.9">
+          <path d="M351 47 Q367 72 361 107 M367 106 Q382 105 392 96 M380 60 C406 58 427 74 426 94 M424 106 Q414 151 398 180 M372 209 Q365 218 366 228 M401 216 Q390 221 388 235 M402 222 Q393 225 394 232 M439 246 Q475 251 501 245 M496 219 Q501 232 496 250" fill="none" stroke="#f9bfa9" stroke-width="2.1175"/>
+        </g>
+        <path d="M353 61 Q358 77 357 92" fill="none" stroke="#fff3d5" stroke-width="1.5015"/>
+        <path d="M506 220 L518 219 Q528 212 535 220 C542 230 561 238 577 243 Q587 248 586 253 Q585 258 577 258 H532 Q517 257 511 250 L505 250 Q510 233 506 220Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.85"/>
+        <g opacity="0.9">
+          <path d="M531 227 Q537 243 559 247 M577 247 Q583 250 580 256 M568 245 Q576 249 573 255 M520 230 Q528 234 526 226" fill="none" stroke="#f9bfa9" stroke-width="2.079"/>
+        </g>
+        <path d="M178 48 L157 48 Q132 25 106 44 Q86 60 97 85 L102 96 L103 104 L105 116 Q106 120 112 117 L117 115 L121 120 L126 120 L136 127 L145 124 L158 102 L165 92 L180 94 Q174 72 178 48Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.85"/>
+        <g opacity="0.83">
+          <path d="M145 83 L158 78 L157 99 L145 122 L136 125 L126 118 L123 114 Q137 117 142 106Z" fill="#3e2b43"/>
+        </g>
+        <g opacity="0.9">
+          <path d="M104 100 L110 97 L115 99 M119 112 L124 111 M126 116 L129 114 M156 102 L151 88 M140 118 L142 114 M145 112 L147 108 M134 119 L136 117" fill="none" stroke="#f9bfa9" stroke-width="1.9635"/>
+        </g>
+        <path d="M101 94 Q108 88 117 90" fill="none" stroke="#ffdfbf" stroke-width="3.5035000000000003"/>
+        <path d="M99 87 Q90 92 80 84 L86 80 Q73 77 76 64 L81 67 Q77 51 93 39 L88 38 L109 29 L104 25 Q127 17 145 30 L146 25 Q167 36 170 50 L164 78 L148 85 Q153 71 143 70 Q133 69 134 83 L127 87 L118 76 L114 66 Q96 71 99 87Z" fill="url(#hair0)" stroke="#ffdfbf" stroke-width="3.6189999999999998"/>
+        <g opacity="0.18">
+          <path d="M84 69 Q83 48 115 38 Q96 51 84 69Z M118 32 Q150 31 161 51 Q141 38 118 32Z" fill="#f8c19e"/>
+        </g>
+        <g opacity="0.9">
+          <path d="M87 65 Q86 54 108 42 M96 63 Q107 46 132 44 M115 55 Q133 48 147 56 M152 62 L161 67 M154 56 L164 61 M139 81 Q141 75 146 78 M146 84 Q144 92 137 89" fill="none" stroke="#f9bfa9" stroke-width="2.079"/>
+        </g>
+      </g>
+      <g>
+        <path d="M192 102 L247 106 Q249 128 237 149 Q239 156 236 164 C240 188 225 209 222 229 L222 244 Q222 257 210 258 L150 258 Q141 258 145 254 L139 254 Q131 252 139 248 L158 242 Q164 240 175 242 L190 235 Q195 232 196 226 Q200 205 198 184 Q192 170 198 155 Q190 139 192 102Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.85"/>
+        <g opacity="0.9">
+          <path d="M206 229 Q210 232 218 230 M198 242 Q190 250 178 252 L170 252 M177 246 Q169 246 151 251 M168 253 L146 257 M207 241 Q203 249 194 251 M225 160 Q217 177 216 195 M203 153 Q210 158 217 157 M226 150 Q230 146 230 134" fill="none" stroke="#f9bfa9" stroke-width="1.925"/>
+        </g>
+        <g opacity="0.22">
+          <path d="M197 115 Q202 126 209 132 Q208 144 202 148Z M202 174 Q206 197 201 215 L208 183Z" fill="#f8c19e"/>
+        </g>
+        <path d="M182 99 L184 68 C186 47 196 39 215 39 Q244 39 249 70 L253 108 Q226 119 190 108Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.85"/>
+        <g opacity="0.9">
+          <path d="M189 101 Q217 110 248 101 M198 68 Q198 54 212 51 M177 49 Q171 75 179 95 M184 47 Q178 71 184 93 M242 89 L230 96" fill="none" stroke="#f9bfa9" stroke-width="2.0405"/>
+        </g>
+        <g opacity="0.16">
+          <path d="M192 89 Q190 61 210 49 Q199 57 200 84Z" fill="#f8c19e"/>
+        </g>
+      </g>
+    </g>
+
+    <g id="contact">
+      <g opacity="0.41">
+        <path d="M34 202 H556 M80 259 H603" fill="none" stroke="#e5cefa" stroke-width="1.9"/>
+      </g>
+      <ellipse cx="115" cy="201" rx="55" ry="8" fill="url(#shadow0)"/>
+      <ellipse cx="320" cy="201" rx="39" ry="8" fill="url(#shadow0)"/>
+      <ellipse cx="177" cy="257" rx="64" ry="9" fill="url(#shadow0)"/>
+      <ellipse cx="382" cy="256" rx="57" ry="9" fill="url(#shadow0)"/>
+      <ellipse cx="546" cy="256" rx="42" ry="7" fill="url(#shadow0)"/>
+    </g>
+
+    <g id="palm-knee">
+      <text x="90" y="287" fill="#fff0d7" font-family="'Songti SC','STSong','Noto Serif CJK SC',serif" font-size="23" font-weight="600" text-anchor="middle">手掌</text>
+      <path d="M123 281 L149 281 L174 264" fill="none" stroke="#ffd5b8" stroke-width="2.2"/>
+      <ellipse cx="174" cy="264" rx="3" ry="3" fill="#ffd5b8"/>
+      <text x="469" y="287" fill="#fff0d7" font-family="'Songti SC','STSong','Noto Serif CJK SC',serif" font-size="23" font-weight="600" text-anchor="middle">膝盖</text>
+      <path d="M436 281 L408 281 L381 264" fill="none" stroke="#ffd5b8" stroke-width="2.2"/>
+      <ellipse cx="381" cy="264" rx="3" ry="3" fill="#ffd5b8"/>
+    </g>
+
+    <g id="supporting-a">
+      <g>
+        <g transform="translate(-5 -13)">
+          <path d="M366 59 C342 62 331 87 326 109 L305 178 Q295 205 310 211 Q317 215 334 214 L436 213 Q449 213 465 214 L512 214 Q520 212 515 205 L499 199 C486 197 477 184 466 183 L449 188 C425 191 397 178 358 182 Q375 149 396 114 L409 73Z" fill="url(#distant1)" stroke="#b39bd9" stroke-width="3.2725"/>
+          <g opacity="0.85">
+            <path d="M325 196 Q332 185 355 183 M461 185 Q457 199 453 211 M497 201 L506 207 M310 183 Q305 199 313 204 M337 103 Q340 88 346 86" fill="none" stroke="#b39bd9" stroke-width="2.233"/>
+          </g>
+        </g>
+        <g transform="translate(0 -13)">
+          <path d="M172 65 Q154 83 154 115 L148 136 Q139 153 135 170 L124 190 Q114 195 101 195 L77 201 Q63 206 74 210 L109 212 Q143 216 146 202 L150 190 Q175 163 178 140 L203 86 L191 63Z" fill="url(#distant1)" stroke="#b39bd9" stroke-width="3.2725"/>
+          <g opacity="0.85">
+            <path d="M75 206 L94 204 L109 204 M107 196 L121 201 M128 188 Q136 195 147 193 M154 134 L162 134 M169 141 Q158 148 155 162" fill="none" stroke="#b39bd9" stroke-width="2.0405"/>
+          </g>
+        </g>
+      </g>
+      <g>
+        <path d="M159 47 C187 45 192 32 223 33 C266 34 282 54 326 51 L355 46 L366 104 Q332 115 294 114 C248 127 212 118 195 105 L159 95Z" fill="url(#shirt1)" stroke="#ead8ff" stroke-width="3.85"/>
+        <g opacity="0.56">
+          <path d="M254 93 Q308 100 328 91 Q339 99 356 94 L359 101 Q317 113 280 109 L249 111Z" fill="#372c4e"/>
+        </g>
+        <g opacity="0.72">
+          <path d="M266 51 Q284 60 305 61 M262 107 Q283 109 306 105 M311 102 L331 90 M338 55 Q343 61 344 71" fill="none" stroke="#d5b9f5" stroke-width="1.925"/>
+        </g>
+        <g opacity="0.21">
+          <path d="M200 47 Q237 34 277 51 L251 48 L274 54 Q242 46 213 55Z" fill="#d3aeff"/>
+        </g>
+        <path d="M340 50 C363 45 385 32 408 38 C436 45 443 69 437 103 C429 148 409 188 405 213 C447 201 483 218 514 221 L513 252 Q485 256 450 254 L388 258 Q356 259 354 239 Q353 228 359 213 C366 181 364 143 375 110 Q365 106 350 108 Q346 75 340 50Z" fill="url(#jeans1)" stroke="#ead8ff" stroke-width="3.85"/>
+        <g opacity="0.15">
+          <path d="M398 40 C450 42 434 109 406 165 L420 109 Q431 76 419 64Z" fill="#d3aeff"/>
+        </g>
+        <g opacity="0.56">
+          <path d="M363 230 Q368 195 370 175 Q372 135 390 110 C390 144 385 166 380 181 L376 211 L384 225 Q370 222 363 230Z" fill="#372c4e"/>
+        </g>
+        <g opacity="0.9">
+          <path d="M351 47 Q367 72 361 107 M367 106 Q382 105 392 96 M380 60 C406 58 427 74 426 94 M424 106 Q414 151 398 180 M372 209 Q365 218 366 228 M401 216 Q390 221 388 235 M402 222 Q393 225 394 232 M439 246 Q475 251 501 245 M496 219 Q501 232 496 250" fill="none" stroke="#d5b9f5" stroke-width="2.1175"/>
+        </g>
+        <path d="M353 61 Q358 77 357 92" fill="none" stroke="#fcf0ff" stroke-width="1.5015"/>
+        <path d="M506 220 L518 219 Q528 212 535 220 C542 230 561 238 577 243 Q587 248 586 253 Q585 258 577 258 H532 Q517 257 511 250 L505 250 Q510 233 506 220Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.85"/>
+        <g opacity="0.9">
+          <path d="M531 227 Q537 243 559 247 M577 247 Q583 250 580 256 M568 245 Q576 249 573 255 M520 230 Q528 234 526 226" fill="none" stroke="#d5b9f5" stroke-width="2.079"/>
+        </g>
+        <path d="M178 48 L157 48 Q132 25 106 44 Q86 60 97 85 L102 96 L103 104 L105 116 Q106 120 112 117 L117 115 L121 120 L126 120 L136 127 L145 124 L158 102 L165 92 L180 94 Q174 72 178 48Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.85"/>
+        <g opacity="0.83">
+          <path d="M145 83 L158 78 L157 99 L145 122 L136 125 L126 118 L123 114 Q137 117 142 106Z" fill="#372c4e"/>
+        </g>
+        <g opacity="0.9">
+          <path d="M104 100 L110 97 L115 99 M119 112 L124 111 M126 116 L129 114 M156 102 L151 88 M140 118 L142 114 M145 112 L147 108 M134 119 L136 117" fill="none" stroke="#d5b9f5" stroke-width="1.9635"/>
+        </g>
+        <path d="M101 94 Q108 88 117 90" fill="none" stroke="#ead8ff" stroke-width="3.5035000000000003"/>
+        <path d="M99 87 Q77 83 77 61 Q85 61 86 49 Q95 27 131 28 Q158 24 169 48 L164 79 L150 86 Q148 65 139 72 L132 84 L122 81 L110 65 Q99 70 99 87Z" fill="url(#hair1)" stroke="#ead8ff" stroke-width="3.6189999999999998"/>
+        <g opacity="0.18">
+          <path d="M84 69 Q83 48 115 38 Q96 51 84 69Z M118 32 Q150 31 161 51 Q141 38 118 32Z" fill="#d3aeff"/>
+        </g>
+        <g opacity="0.9">
+          <path d="M91 64 Q94 47 118 42 M112 52 Q120 44 145 48 M152 62 L161 67 M154 56 L164 61 M139 81 Q141 75 146 78 M146 84 Q144 92 137 89" fill="none" stroke="#d5b9f5" stroke-width="2.079"/>
+        </g>
+      </g>
+      <g>
+        <path d="M192 102 L247 106 Q249 128 237 149 Q239 156 236 164 C240 188 225 209 222 229 L222 244 Q222 257 210 258 L150 258 Q141 258 145 254 L139 254 Q131 252 139 248 L158 242 Q164 240 175 242 L190 235 Q195 232 196 226 Q200 205 198 184 Q192 170 198 155 Q190 139 192 102Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.85"/>
+        <g opacity="0.9">
+          <path d="M206 229 Q210 232 218 230 M198 242 Q190 250 178 252 L170 252 M177 246 Q169 246 151 251 M168 253 L146 257 M207 241 Q203 249 194 251 M225 160 Q217 177 216 195 M203 153 Q210 158 217 157 M226 150 Q230 146 230 134" fill="none" stroke="#d5b9f5" stroke-width="1.925"/>
+        </g>
+        <g opacity="0.22">
+          <path d="M197 115 Q202 126 209 132 Q208 144 202 148Z M202 174 Q206 197 201 215 L208 183Z" fill="#d3aeff"/>
+        </g>
+        <path d="M182 99 L184 68 C186 47 196 39 215 39 Q244 39 249 70 L253 108 Q226 119 190 108Z" fill="url(#shirt1)" stroke="#ead8ff" stroke-width="3.85"/>
+        <g opacity="0.9">
+          <path d="M189 101 Q217 110 248 101 M198 68 Q198 54 212 51 M177 49 Q171 75 179 95 M184 47 Q178 71 184 93 M242 89 L230 96" fill="none" stroke="#d5b9f5" stroke-width="2.0405"/>
+        </g>
+        <g opacity="0.16">
+          <path d="M192 89 Q190 61 210 49 Q199 57 200 84Z" fill="#d3aeff"/>
+        </g>
+      </g>
+    </g>
+
+    <g id="baseline">
+      <g opacity="0.3">
+        <path d="M26 325 H614" fill="none" stroke="#e5cefa" stroke-width="1.6" stroke-dasharray="3 10"/>
+      </g>
+    </g>
+
+    <g id="night">
+      <g transform="translate(34 74) scale(5.6)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#f7cbbc"/>
+      </g>
+      <ellipse cx="81" cy="177" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <ellipse cx="166" cy="43" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <g transform="translate(220 115) scale(4)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g transform="translate(409 60) scale(5)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g transform="translate(605 91) scale(5.5)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#f7cbbc"/>
+      </g>
+      <ellipse cx="610" cy="276" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <g transform="translate(47 270) scale(3)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <ellipse cx="403" cy="230" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <g transform="translate(326 293) scale(4)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <ellipse cx="215" cy="259" rx="1.5" ry="1.5" fill="#c59fbe"/>
+    </g>
+
+    <g id="stage">
+      <use href="#night"/>
+      <use href="#baseline"/>
+      <use href="#crescent" transform="translate(320 53) scale(0.88)"/>
+    </g>
+
+    <g id="inward">
+      <g transform="translate(268 132)">
+        <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+        <g transform="translate(31 6) rotate(27) scale(1.05)">
+          <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+        </g>
+      </g>
+      <g transform="translate(372 132) scale(-1 1)">
+        <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+        <g transform="translate(31 6) rotate(27) scale(1.05)">
+          <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+        </g>
+      </g>
+    </g>
+
+    <g id="look-up">
+      <path d="M307 227 L241 257 Q223 267 224 285 Q226 300 249 303 L352 299 L390 305 Q407 306 400 297 L388 289 L375 276 L338 275 L288 271 Q328 263 355 246 L347 219Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="3.1025"/>
+      <g opacity="0.85">
+        <path d="M242 269 Q230 278 237 293 M360 276 L357 295 M370 282 Q377 294 390 298" fill="none" stroke="#de9faa" stroke-width="2.117"/>
+      </g>
+      <path d="M292 151 C275 143 270 164 271 185 L266 214 L250 242 L237 251 L227 266 Q223 273 232 275 L241 272 L260 258 L275 250 L296 229 L308 186Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="3.1025"/>
+      <g opacity="0.85">
+        <path d="M244 246 L257 260 M267 216 L277 219 M271 186 L285 191 M232 269 L242 259" fill="none" stroke="#de9faa" stroke-width="2.117"/>
+      </g>
+      <path d="M305 222 L353 221 Q377 245 363 269 L316 296 Q361 298 380 301 L390 327 L275 332 C237 333 234 305 252 287 Q274 269 304 254 Q310 241 305 222Z" fill="url(#jeans0)" stroke="#ffdfbf" stroke-width="3.65"/>
+      <g opacity="0.56">
+        <path d="M307 289 L358 268 Q342 283 320 297 Q364 300 380 302 L382 310 Q347 306 303 311 L287 306Z" fill="#3e2b43"/>
+      </g>
+      <g opacity="0.18">
+        <path d="M283 272 L332 247 Q328 262 285 281 L259 289Z" fill="#f8c19e"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M273 284 Q295 274 305 275 M320 296 Q308 295 288 310 M283 310 Q291 301 296 300 M258 303 Q247 313 260 322 M278 325 L320 324 M371 303 L371 325 M345 255 Q349 265 356 264" fill="none" stroke="#f9bfa9" stroke-width="1.971"/>
+      </g>
+      <path d="M379 300 L390 296 Q402 288 409 301 L421 315 Q435 324 431 330 Q429 335 410 332 L382 328Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.65"/>
+      <g opacity="0.9">
+        <path d="M390 306 Q399 314 402 324 M418 321 Q423 326 422 332" fill="none" stroke="#f9bfa9" stroke-width="1.9345"/>
+      </g>
+      <use href="#torso"/>
+      <use href="#head-me" transform="translate(299 106) scale(-1.1 1.1) rotate(-27)"/>
+      <use href="#bent-arm"/>
+    </g>
+
+    <g id="sides">
+      <use href="#night"/>
+      <use href="#baseline"/>
+      <use href="#pad-a" transform="translate(105 325)"/>
+      <use href="#stand-a" transform="translate(105 47)"/>
+      <use href="#role-a" transform="translate(105 365)"/>
+      <use href="#pad-b" transform="translate(535 325)"/>
+      <use href="#stand-b" transform="translate(535 47) scale(-1 1)"/>
+      <use href="#role-b" transform="translate(535 365)"/>
+      <use href="#role-me" transform="translate(320 365)"/>
+    </g>
+
+    <g id="three-quarter">
+      <path d="M23 34 Q53 26 59 51 L69 96 L75 153 Q82 167 73 177 L65 183 Q59 185 56 173 Q47 173 52 156 L39 106 L12 65Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="4.324"/>
+      <g opacity="0.85">
+        <path d="M34 82 L62 74 M43 75 L61 69 M53 154 L72 151 M64 165 L63 176 M46 102 L63 100" fill="none" stroke="#de9faa" stroke-width="2.6679999999999997"/>
+      </g>
+      <path d="M-6 127 L28 115 Q41 130 38 160 L37 201 Q46 217 42 266 L49 274 L65 280 Q74 293 42 290 Q22 291 20 284 L22 269 Q20 248 12 222 L7 198 L-8 158Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="4.324"/>
+      <g opacity="0.85">
+        <path d="M23 266 L41 263 M38 277 Q48 286 58 285 M20 197 L31 193 M19 238 L31 259 M31 135 L29 151" fill="none" stroke="#de9faa" stroke-width="2.6679999999999997"/>
+      </g>
+      <path d="M-34 119 L4 122 L6 143 L-3 166 L-15 211 Q-11 234 -30 277 L-33 294 Q-37 302 -53 299 Q-60 297 -52 277 Q-49 257 -49 240 Q-48 222 -43 205 L-40 176 Q-42 128 -34 119Z" fill="url(#jeans0)" stroke="#ffdfbf" stroke-width="4.6"/>
+      <g opacity="0.9">
+        <path d="M-52 274 L-28 278 M-39 208 Q-33 214 -23 210 M-31 224 L-40 253 M-27 199 L-24 157 M-53 287 Q-47 288 -43 284" fill="none" stroke="#f9bfa9" stroke-width="2.53"/>
+      </g>
+      <path d="M-20 28 L-45 35 Q-63 40 -54 65 L-39 105 L-41 128 Q0 138 40 125 L39 100 L51 69 Q60 36 35 33 L12 26Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="4.6"/>
+      <g opacity="0.13">
+        <path d="M-39 51 Q-32 35 -12 33 L-2 46 Q-22 37 -39 51Z" fill="#f8c19e"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M-29 99 L-8 113 M5 116 L30 105 M37 120 Q18 125 -2 125 M36 83 L15 87" fill="none" stroke="#f9bfa9" stroke-width="2.53"/>
+      </g>
+      <path d="M-21 -16 Q0 -32 23 -18 L24 -1 L29 8 L25 11 L22 20 L16 25 L8 25 L8 32 Q3 45 -20 28 L-17 8Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="4.6"/>
+      <g opacity="0.8">
+        <path d="M-6 7 L8 16 L22 17 L16 24 L6 23 L-9 14Z" fill="#3e2b43"/>
+      </g>
+      <path d="M-18 12 Q-29 5 -28 -15 Q-26 -26 -12 -31 L-15 -36 L-4 -34 Q14 -36 27 -34 L31 -38 Q36 -25 26 -17 L5 -15 L2 -4 L-4 -1 Q-13 -8 -13 4 L-10 10Z" fill="url(#hair0)" stroke="#ffdfbf" stroke-width="4.324"/>
+      <g opacity="0.9">
+        <path d="M-23 -12 L-13 -16 M-22 -7 L-16 -9 M-7 -23 Q10 -21 25 -28 M-12 4 L-8 7 M-20 31 Q-10 42 2 43 M4 5 L11 7 M20 5 L22 6 M13 14 L18 15 M11 19 L10 22 M4 17 L3 19" fill="none" stroke="#f9bfa9" stroke-width="2.484"/>
+      </g>
+      <path d="M2 -3 L11 -1 M19 -1 L23 -2" fill="none" stroke="#ffdfbf" stroke-width="3.6799999999999997"/>
+      <path d="M-59 66 Q-69 81 -71 105 Q-78 127 -75 149 L-78 165 Q-79 179 -66 185 Q-59 186 -58 176 Q-52 177 -54 170 L-57 159 L-46 106 L-23 72Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="4.6"/>
+      <g opacity="0.9">
+        <path d="M-70 159 L-59 162 M-67 172 L-65 181 M-57 105 L-65 104 M-60 116 L-63 135" fill="none" stroke="#f9bfa9" stroke-width="2.53"/>
+      </g>
+      <path d="M-28 37 Q-49 24 -59 50 L-70 79 L-29 90 L-21 68" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="4.6"/>
+      <g opacity="0.9">
+        <path d="M-63 72 L-29 82 M-36 46 Q-45 50 -47 59" fill="none" stroke="#f9bfa9" stroke-width="2.53"/>
+      </g>
+    </g>
+
+    <g id="group">
+      <g opacity="0.4">
+        <ellipse cx="320" cy="230" rx="238" ry="92" fill="none" stroke="#e5cefa" stroke-width="2" stroke-dasharray="4 11"/>
+      </g>
+      <use href="#night"/>
+      <use href="#crescent" transform="translate(320 55) scale(0.9)"/>
+      <use href="#pad-a" transform="translate(102 312) scale(0.88)"/>
+      <use href="#stand-a" transform="translate(102 67.36) scale(0.88)"/>
+      <use href="#role-a" transform="translate(102 365)"/>
+      <use href="#pad-b" transform="translate(538 312) scale(0.88)"/>
+      <use href="#stand-b" transform="translate(538 67.36) scale(-0.88 0.88)"/>
+      <use href="#role-b" transform="translate(538 365)"/>
+    </g>
+
+    <g id="standing-base">
+      <path d="M-8 114 L24 113 Q29 130 29 149 L34 186 Q43 209 37 233 L39 253 Q42 258 54 261 Q62 264 59 269 Q56 272 25 271 Q17 271 17 264 L19 253 C18 220 10 217 10 193 L-8 148Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="2.9325"/>
+      <g opacity="0.85">
+        <path d="M18 252 Q29 255 35 250 M18 260 L24 262 M21 192 L28 191 M27 226 L30 248 M37 261 L46 264" fill="none" stroke="#de9faa" stroke-width="1.8975000000000002"/>
+      </g>
+      <path d="M-28 109 L22 107 L25 131 L9 145 Q6 176 -2 198 Q-3 225 -19 255 L-42 252 Q-37 238 -36 223 Q-35 208 -30 194 L-32 148 Q-34 126 -28 109Z" fill="url(#jeans0)" stroke="#ffdfbf" stroke-width="3.45"/>
+      <g opacity="0.16">
+        <path d="M-23 191 Q-21 162 -26 139 L-18 118 Q-10 139 -16 193Z" fill="#f8c19e"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M-30 137 L-14 142 L-6 127 M-16 150 L-13 184 M-4 129 Q10 131 14 118 M9 145 L13 135 M-21 189 L-10 195 M-28 196 L-21 203 M-35 247 L-20 250 M-19 207 Q-19 223 -27 239" fill="none" stroke="#f9bfa9" stroke-width="1.7940000000000003"/>
+      </g>
+      <path d="M-38 252 L-20 254 Q-19 261 -6 268 Q3 271 1 276 Q1 280 -37 278 Q-45 277 -41 267Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.45"/>
+      <g opacity="0.9">
+        <path d="M-33 260 L-39 266 M-10 270 L-3 275" fill="none" stroke="#f9bfa9" stroke-width="1.656"/>
+      </g>
+    </g>
+
+    <g id="standing-shirt">
+      <path d="M-16 26 L-31 30 Q-48 32 -43 56 L-33 91 L-32 117 Q-9 122 27 117 L26 91 Q37 65 32 49 L24 35 L9 29Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.45"/>
+      <g opacity="0.2">
+        <path d="M-29 40 Q-24 28 -5 30 Q6 31 18 44 L-3 39Z" fill="#f8c19e"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M-21 31 Q-5 45 14 37 M-13 109 L9 103 M3 112 L19 109 M5 77 L28 73 M24 57 L26 65" fill="none" stroke="#f9bfa9" stroke-width="1.8285000000000002"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M-15 28 Q-1 37 6 35" fill="none" stroke="#f9bfa9" stroke-width="1.8285000000000002"/>
+      </g>
+    </g>
+
+    <g id="standing-arm">
+      <path d="M-47 62 Q-54 79 -52 96 Q-59 107 -59 130 L-62 143 Q-63 152 -58 158 Q-53 164 -49 161 L-48 151 Q-42 155 -42 145 L-43 137 Q-31 118 -32 99 L-15 62Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.45"/>
+      <g opacity="0.9">
+        <path d="M-54 132 Q-49 135 -43 135 M-56 145 L-54 156 M-48 144 L-48 151 M-46 95 L-39 96 M-41 104 L-48 121" fill="none" stroke="#f9bfa9" stroke-width="1.656"/>
+      </g>
+      <path d="M-14 62 Q-5 37 -24 33 Q-43 28 -49 47 L-55 68 L-19 80Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.45"/>
+      <g opacity="0.9">
+        <path d="M-50 63 L-19 74 M-41 48 Q-38 40 -30 38 M-20 54 L-26 61" fill="none" stroke="#f9bfa9" stroke-width="1.8285000000000002"/>
+      </g>
+    </g>
+
+    <g id="standing-far">
+      <path d="M11 30 Q35 31 42 51 L47 73 L45 85 Q54 102 53 120 L55 135 Q60 148 55 154 L50 160 Q45 162 42 158 L42 149 Q35 150 38 140 L39 133 Q32 117 29 99 L18 77Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="2.9325"/>
+      <g opacity="0.85">
+        <path d="M27 76 L47 70 M34 70 L45 66 M40 132 L52 132 M48 146 L45 155 M34 91 L40 90" fill="none" stroke="#de9faa" stroke-width="2.001"/>
+      </g>
+    </g>
+
+    <g id="tipped">
+      <use href="#standing-far"/>
+      <use href="#standing-base"/>
+      <use href="#standing-shirt"/>
+      <use href="#head-me" transform="translate(-6 3) rotate(-22)"/>
+      <use href="#standing-arm"/>
+    </g>
+
+    <g id="arms-back">
+      <use href="#standing-base"/>
+      <use href="#standing-shirt"/>
+      <use href="#head-me" transform="translate(-6 3) rotate(-22)"/>
+      <path d="M-43 47 Q-55 65 -68 95 Q-70 103 -65 111 L-39 142 Q-30 150 -24 143 Q-18 137 -28 127 L-41 99 L-9 60Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.45"/>
+      <g opacity="0.9">
+        <path d="M-64 101 L-56 105 M-54 91 L-39 73 M-44 123 L-37 117 M-39 130 L-33 125 M-32 134 L-26 139 M-49 102 L-41 99" fill="none" stroke="#f9bfa9" stroke-width="1.8975000000000002"/>
+      </g>
+      <path d="M-5 59 Q1 38 -22 32 Q-40 30 -48 46 L-61 69 L-29 84Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.45"/>
+      <g opacity="0.9">
+        <path d="M-56 65 L-25 79 M-42 52 Q-35 39 -24 39 M-22 64 L-20 56" fill="none" stroke="#f9bfa9" stroke-width="1.7940000000000003"/>
+      </g>
+    </g>
+
+    <g id="bending">
+      <use href="#standing-base"/>
+      <g transform="rotate(50 0 122)">
+        <g transform="rotate(-40 23 46)">
+          <use href="#standing-far"/>
+        </g>
+        <use href="#standing-shirt"/>
+        <use href="#head-me" transform="translate(-2 1) rotate(-11)"/>
+        <g transform="rotate(-61 -30 44)">
+          <use href="#standing-arm"/>
+        </g>
+      </g>
+    </g>
+
+    <g id="stool">
+      <rect x="-21" y="170" width="99" height="13" fill="#45334a" rx="5" stroke="#c7a0c9" stroke-width="2.6"/>
+      <path d="M-9 185 L-17 274 M63 185 L71 274 M-10 225 H68" fill="none" stroke="#b291b6" stroke-width="3"/>
+    </g>
+
+    <g id="seated-legs">
+      <path d="M10 124 Q53 117 64 128 L101 134 Q121 136 115 165 L108 207 L109 248 L131 258 Q147 270 120 268 L88 268 Q82 263 86 247 Q78 203 82 176 L28 164 L2 142Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="3.23"/>
+      <g opacity="0.85">
+        <path d="M88 245 L108 244 M99 169 L83 175 M114 152 L109 157 M94 184 L102 219 M98 258 L111 259" fill="none" stroke="#de9faa" stroke-width="2.2039999999999997"/>
+      </g>
+      <path d="M-34 108 L26 111 L38 129 Q73 131 82 140 C94 149 84 163 80 171 L61 211 L48 259 L26 257 Q32 238 32 223 Q32 201 46 173 Q5 177 -21 171 Q-52 162 -34 108Z" fill="url(#jeans0)" stroke="#ffdfbf" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M43 174 L51 161 M35 248 L48 251 M38 206 L44 199 M56 196 L65 177 M-28 129 L-16 142 L-4 135 M-15 150 L23 154 M12 126 Q27 137 40 136 M69 150 L79 157" fill="none" stroke="#f9bfa9" stroke-width="2.09"/>
+      </g>
+      <g opacity="0.16">
+        <path d="M-28 149 Q15 159 48 157 Q7 165 -18 160Z" fill="#f8c19e"/>
+      </g>
+      <path d="M26 255 L48 257 L63 266 L77 270 Q87 279 73 279 L22 279 Q17 277 26 255Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M30 265 L26 274 M66 272 L70 277" fill="none" stroke="#f9bfa9" stroke-width="2.09"/>
+      </g>
+    </g>
+
+    <g id="sitting">
+      <use href="#stool"/>
+      <use href="#seated-legs"/>
+      <path d="M5 35 Q35 24 40 59 L52 90 L80 117 L94 120 Q113 129 100 135 L75 134 L39 117 Q15 101 14 83Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="3.23"/>
+      <g opacity="0.85">
+        <path d="M27 72 L43 70 M77 116 L73 132 M42 99 L47 99 M94 127 L100 130" fill="none" stroke="#de9faa" stroke-width="2.2039999999999997"/>
+      </g>
+      <path d="M-16 26 L-31 30 Q-48 32 -43 56 L-33 91 L-32 117 Q-9 122 27 117 L26 91 Q37 65 32 49 L24 35 L9 29Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.45"/>
+      <g opacity="0.2">
+        <path d="M-29 40 Q-24 28 -5 30 Q6 31 18 44 L-3 39Z" fill="#f8c19e"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M-21 31 Q-5 45 14 37 M-13 109 L9 103 M3 112 L19 109 M5 77 L28 73 M24 57 L26 65" fill="none" stroke="#f9bfa9" stroke-width="1.8285000000000002"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M-15 28 Q-1 37 6 35" fill="none" stroke="#f9bfa9" stroke-width="1.8285000000000002"/>
+      </g>
+      <use href="#head-me"/>
+      <path d="M-42 57 Q-41 94 -26 114 L-15 123 Q4 131 31 139 L52 148 Q64 149 66 143 Q69 133 47 126 L29 116 L-1 98 L-11 56Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M32 121 L25 134 M-19 101 L-12 104 M-11 111 L11 124 M50 136 L63 142 M47 141 L59 146" fill="none" stroke="#f9bfa9" stroke-width="2.09"/>
+      </g>
+      <path d="M-7 46 Q-12 29 -28 34 Q-45 36 -44 58 L-42 80 L-3 73Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M-41 74 L-5 67 M-35 53 Q-33 44 -22 42" fill="none" stroke="#f9bfa9" stroke-width="2.09"/>
+      </g>
+    </g>
+
+    <g id="sitting-a">
+      <use href="#stool"/>
+      <path d="M10 124 Q53 117 64 128 L101 134 Q121 136 115 165 L108 207 L109 248 L131 258 Q147 270 120 268 L88 268 Q82 263 86 247 Q78 203 82 176 L28 164 L2 142Z" fill="url(#distant1)" stroke="#b39bd9" stroke-width="3.23"/>
+      <g opacity="0.85">
+        <path d="M88 245 L108 244 M99 169 L83 175 M114 152 L109 157 M94 184 L102 219 M98 258 L111 259" fill="none" stroke="#b39bd9" stroke-width="2.2039999999999997"/>
+      </g>
+      <path d="M-34 108 L26 111 L38 129 Q73 131 82 140 C94 149 84 163 80 171 L61 211 L48 259 L26 257 Q32 238 32 223 Q32 201 46 173 Q5 177 -21 171 Q-52 162 -34 108Z" fill="url(#jeans1)" stroke="#ead8ff" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M43 174 L51 161 M35 248 L48 251 M38 206 L44 199 M56 196 L65 177 M-28 129 L-16 142 L-4 135 M-15 150 L23 154 M12 126 Q27 137 40 136 M69 150 L79 157" fill="none" stroke="#d5b9f5" stroke-width="2.09"/>
+      </g>
+      <g opacity="0.16">
+        <path d="M-28 149 Q15 159 48 157 Q7 165 -18 160Z" fill="#d3aeff"/>
+      </g>
+      <path d="M26 255 L48 257 L63 266 L77 270 Q87 279 73 279 L22 279 Q17 277 26 255Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M30 265 L26 274 M66 272 L70 277" fill="none" stroke="#d5b9f5" stroke-width="2.09"/>
+      </g>
+      <path d="M5 35 Q35 24 40 59 L52 90 L80 117 L94 120 Q113 129 100 135 L75 134 L39 117 Q15 101 14 83Z" fill="url(#distant1)" stroke="#b39bd9" stroke-width="3.23"/>
+      <g opacity="0.85">
+        <path d="M27 72 L43 70 M77 116 L73 132 M42 99 L47 99 M94 127 L100 130" fill="none" stroke="#b39bd9" stroke-width="2.2039999999999997"/>
+      </g>
+      <path d="M-16 26 L-31 30 Q-48 32 -43 56 L-33 91 L-32 117 Q-9 122 27 117 L26 91 Q37 65 32 49 L24 35 L9 29Z" fill="url(#shirt1)" stroke="#ead8ff" stroke-width="3.45"/>
+      <g opacity="0.2">
+        <path d="M-29 40 Q-24 28 -5 30 Q6 31 18 44 L-3 39Z" fill="#d3aeff"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M-21 31 Q-5 45 14 37 M-13 109 L9 103 M3 112 L19 109 M5 77 L28 73 M24 57 L26 65" fill="none" stroke="#d5b9f5" stroke-width="1.8285000000000002"/>
+      </g>
+      <g opacity="0.9">
+        <path d="M-15 28 Q-1 37 6 35" fill="none" stroke="#d5b9f5" stroke-width="1.8285000000000002"/>
+      </g>
+      <use href="#head-a"/>
+      <path d="M-42 57 Q-41 94 -26 114 L-15 123 Q4 131 31 139 L52 148 Q64 149 66 143 Q69 133 47 126 L29 116 L-1 98 L-11 56Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M32 121 L25 134 M-19 101 L-12 104 M-11 111 L11 124 M50 136 L63 142 M47 141 L59 146" fill="none" stroke="#d5b9f5" stroke-width="2.09"/>
+      </g>
+      <path d="M-7 46 Q-12 29 -28 34 Q-45 36 -44 58 L-42 80 L-3 73Z" fill="url(#shirt1)" stroke="#ead8ff" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M-41 74 L-5 67 M-35 53 Q-33 44 -22 42" fill="none" stroke="#d5b9f5" stroke-width="2.09"/>
+      </g>
+    </g>
+
+    <g id="leaning-me">
+      <use href="#stool"/>
+      <use href="#seated-legs"/>
+      <path d="M5 35 Q35 24 40 59 L52 90 L80 117 L94 120 Q113 129 100 135 L75 134 L39 117 Q15 101 14 83Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="3.23"/>
+      <g opacity="0.85">
+        <path d="M27 72 L43 70 M77 116 L73 132 M42 99 L47 99 M94 127 L100 130" fill="none" stroke="#de9faa" stroke-width="2.2039999999999997"/>
+      </g>
+      <g transform="rotate(-23 0 115)">
+        <path d="M-16 26 L-31 30 Q-48 32 -43 56 L-33 91 L-32 117 Q-9 122 27 117 L26 91 Q37 65 32 49 L24 35 L9 29Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.45"/>
+        <g opacity="0.2">
+          <path d="M-29 40 Q-24 28 -5 30 Q6 31 18 44 L-3 39Z" fill="#f8c19e"/>
+        </g>
+        <g opacity="0.9">
+          <path d="M-21 31 Q-5 45 14 37 M-13 109 L9 103 M3 112 L19 109 M5 77 L28 73 M24 57 L26 65" fill="none" stroke="#f9bfa9" stroke-width="1.8285000000000002"/>
+        </g>
+        <g opacity="0.9">
+          <path d="M-15 28 Q-1 37 6 35" fill="none" stroke="#f9bfa9" stroke-width="1.8285000000000002"/>
+        </g>
+        <use href="#head-me"/>
+        <g transform="rotate(15 -18 48)">
+          <path d="M-42 57 Q-41 94 -26 114 L-15 123 Q4 131 31 139 L52 148 Q64 149 66 143 Q69 133 47 126 L29 116 L-1 98 L-11 56Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.8"/>
+          <g opacity="0.9">
+            <path d="M32 121 L25 134 M-19 101 L-12 104 M-11 111 L11 124 M50 136 L63 142 M47 141 L59 146" fill="none" stroke="#f9bfa9" stroke-width="2.09"/>
+          </g>
+          <path d="M-7 46 Q-12 29 -28 34 Q-45 36 -44 58 L-42 80 L-3 73Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.8"/>
+          <g opacity="0.9">
+            <path d="M-41 74 L-5 67 M-35 53 Q-33 44 -22 42" fill="none" stroke="#f9bfa9" stroke-width="2.09"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <g id="leaning-a">
+      <use href="#stool"/>
+      <path d="M10 124 Q53 117 64 128 L101 134 Q121 136 115 165 L108 207 L109 248 L131 258 Q147 270 120 268 L88 268 Q82 263 86 247 Q78 203 82 176 L28 164 L2 142Z" fill="url(#distant1)" stroke="#b39bd9" stroke-width="3.23"/>
+      <g opacity="0.85">
+        <path d="M88 245 L108 244 M99 169 L83 175 M114 152 L109 157 M94 184 L102 219 M98 258 L111 259" fill="none" stroke="#b39bd9" stroke-width="2.2039999999999997"/>
+      </g>
+      <path d="M-34 108 L26 111 L38 129 Q73 131 82 140 C94 149 84 163 80 171 L61 211 L48 259 L26 257 Q32 238 32 223 Q32 201 46 173 Q5 177 -21 171 Q-52 162 -34 108Z" fill="url(#jeans1)" stroke="#ead8ff" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M43 174 L51 161 M35 248 L48 251 M38 206 L44 199 M56 196 L65 177 M-28 129 L-16 142 L-4 135 M-15 150 L23 154 M12 126 Q27 137 40 136 M69 150 L79 157" fill="none" stroke="#d5b9f5" stroke-width="2.09"/>
+      </g>
+      <g opacity="0.16">
+        <path d="M-28 149 Q15 159 48 157 Q7 165 -18 160Z" fill="#d3aeff"/>
+      </g>
+      <path d="M26 255 L48 257 L63 266 L77 270 Q87 279 73 279 L22 279 Q17 277 26 255Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.8"/>
+      <g opacity="0.9">
+        <path d="M30 265 L26 274 M66 272 L70 277" fill="none" stroke="#d5b9f5" stroke-width="2.09"/>
+      </g>
+      <path d="M5 35 Q35 24 40 59 L52 90 L80 117 L94 120 Q113 129 100 135 L75 134 L39 117 Q15 101 14 83Z" fill="url(#distant1)" stroke="#b39bd9" stroke-width="3.23"/>
+      <g opacity="0.85">
+        <path d="M27 72 L43 70 M77 116 L73 132 M42 99 L47 99 M94 127 L100 130" fill="none" stroke="#b39bd9" stroke-width="2.2039999999999997"/>
+      </g>
+      <g transform="rotate(-23 0 115)">
+        <path d="M-16 26 L-31 30 Q-48 32 -43 56 L-33 91 L-32 117 Q-9 122 27 117 L26 91 Q37 65 32 49 L24 35 L9 29Z" fill="url(#shirt1)" stroke="#ead8ff" stroke-width="3.45"/>
+        <g opacity="0.2">
+          <path d="M-29 40 Q-24 28 -5 30 Q6 31 18 44 L-3 39Z" fill="#d3aeff"/>
+        </g>
+        <g opacity="0.9">
+          <path d="M-21 31 Q-5 45 14 37 M-13 109 L9 103 M3 112 L19 109 M5 77 L28 73 M24 57 L26 65" fill="none" stroke="#d5b9f5" stroke-width="1.8285000000000002"/>
+        </g>
+        <g opacity="0.9">
+          <path d="M-15 28 Q-1 37 6 35" fill="none" stroke="#d5b9f5" stroke-width="1.8285000000000002"/>
+        </g>
+        <use href="#head-a"/>
+        <g transform="rotate(15 -18 48)">
+          <path d="M-42 57 Q-41 94 -26 114 L-15 123 Q4 131 31 139 L52 148 Q64 149 66 143 Q69 133 47 126 L29 116 L-1 98 L-11 56Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.8"/>
+          <g opacity="0.9">
+            <path d="M32 121 L25 134 M-19 101 L-12 104 M-11 111 L11 124 M50 136 L63 142 M47 141 L59 146" fill="none" stroke="#d5b9f5" stroke-width="2.09"/>
+          </g>
+          <path d="M-7 46 Q-12 29 -28 34 Q-45 36 -44 58 L-42 80 L-3 73Z" fill="url(#shirt1)" stroke="#ead8ff" stroke-width="3.8"/>
+          <g opacity="0.9">
+            <path d="M-41 74 L-5 67 M-35 53 Q-33 44 -22 42" fill="none" stroke="#d5b9f5" stroke-width="2.09"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <g id="flat-upper">
+      <path d="M21 -51 L32 -68 Q52 -77 83 -71 L121 -63 L148 -61 L144 -8 L97 -9 L58 -2 Q31 2 24 -19Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M34 -65 Q38 -53 26 -41 M73 -67 L78 -44 M131 -58 L126 -27 M138 -53 L135 -41 M95 -53 L98 -32" fill="none" stroke="#f9bfa9" stroke-width="2.145"/>
+      </g>
+      <g opacity="0.16">
+        <path d="M35 -66 Q63 -77 89 -65 L60 -66 L40 -59Z" fill="#f8c19e"/>
+      </g>
+      <use href="#head-me" transform="translate(0 -30) rotate(-90)"/>
+    </g>
+
+    <g id="flat-arm">
+      <path d="M62 -30 L99 -30 Q116 -33 137 -24 L165 -18 Q184 -18 189 -12 L198 -9 Q206 -3 195 -2 L178 -1 L153 -3 L124 -3 Q110 -2 100 -5 Q87 -1 65 -4Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M101 -10 L104 -18 M157 -16 L156 -6 M171 -10 L187 -11 M182 -6 L197 -6 M115 -23 L133 -20" fill="none" stroke="#f9bfa9" stroke-width="2.145"/>
+      </g>
+      <path d="M72 -39 Q45 -51 37 -35 Q28 -21 42 -8 Q50 0 77 -3 L82 -37Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M76 -35 L72 -5 M44 -16 Q51 -9 64 -11 M56 -39 L67 -35" fill="none" stroke="#f9bfa9" stroke-width="2.145"/>
+      </g>
+    </g>
+
+    <g id="flat">
+      <path d="M129 -65 L173 -65 Q208 -66 234 -61 L286 -64 L299 -84 Q311 -99 312 -81 L313 -48 Q311 -40 282 -42 L194 -30 L135 -31Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="3.315"/>
+      <g opacity="0.85">
+        <path d="M228 -56 L230 -48 M283 -62 L282 -46 M298 -57 L300 -47 M302 -76 L305 -83" fill="none" stroke="#de9faa" stroke-width="2.262"/>
+      </g>
+      <path d="M128 -57 L174 -56 L238 -38 Q262 -40 299 -24 L299 -4 L237 -4 L211 -10 L183 -7 Q142 -3 132 -17Z" fill="url(#jeans0)" stroke="#ffdfbf" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M151 -43 L167 -35 M221 -33 L225 -23 M232 -22 L239 -31 M251 -30 L272 -25 M291 -24 L290 -10 M154 -51 Q168 -52 171 -45" fill="none" stroke="#f9bfa9" stroke-width="2.145"/>
+      </g>
+      <path d="M299 -24 L303 -34 L313 -52 Q322 -63 324 -50 L320 -17 Q322 3 310 0 L298 -4Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M306 -10 L312 -10 M317 -42 L319 -51" fill="none" stroke="#f9bfa9" stroke-width="2.145"/>
+      </g>
+      <use href="#flat-upper"/>
+      <use href="#flat-arm"/>
+    </g>
+
+    <g id="knees">
+      <path d="M126 -63 L171 -142 Q182 -157 198 -142 L217 -98 L234 -47 Q235 -40 256 -35 Q278 -25 252 -24 L216 -23 Q207 -25 206 -42 L184 -97 L164 -34Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="3.315"/>
+      <g opacity="0.85">
+        <path d="M178 -134 L190 -131 M207 -51 L229 -56 M177 -108 L189 -109 M192 -93 L202 -70 M218 -35 L219 -29 M238 -34 L253 -30" fill="none" stroke="#de9faa" stroke-width="2.262"/>
+      </g>
+      <path d="M129 -61 L158 -63 L211 -117 Q226 -124 236 -113 L247 -92 L258 -68 Q274 -55 280 -26 L260 -17 L221 -78 L195 -33 Q181 -8 160 -8 L129 -16Z" fill="url(#jeans0)" stroke="#ffdfbf" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M159 -25 L162 -51 L175 -49 M168 -60 L206 -94 M202 -76 L188 -55 M217 -86 L210 -90 M229 -107 L232 -99 M244 -72 L251 -73 M258 -28 L276 -35 M152 -56 Q154 -47 164 -44" fill="none" stroke="#f9bfa9" stroke-width="2.145"/>
+      </g>
+      <g opacity="0.16">
+        <path d="M169 -66 L211 -110 Q216 -114 222 -113 L194 -87Z" fill="#f8c19e"/>
+      </g>
+      <path d="M260 -17 L279 -27 Q286 -16 303 -14 L314 -11 Q328 -4 315 -2 L278 -1 Q260 2 260 -17Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M270 -13 L274 -7 M299 -10 L311 -7" fill="none" stroke="#f9bfa9" stroke-width="2.145"/>
+      </g>
+      <use href="#flat-upper"/>
+      <use href="#flat-arm"/>
+    </g>
+
+    <g id="knees-a">
+      <path d="M126 -63 L171 -142 Q182 -157 198 -142 L217 -98 L234 -47 Q235 -40 256 -35 Q278 -25 252 -24 L216 -23 Q207 -25 206 -42 L184 -97 L164 -34Z" fill="url(#distant1)" stroke="#b39bd9" stroke-width="3.315"/>
+      <g opacity="0.85">
+        <path d="M178 -134 L190 -131 M207 -51 L229 -56 M177 -108 L189 -109 M192 -93 L202 -70 M218 -35 L219 -29 M238 -34 L253 -30" fill="none" stroke="#b39bd9" stroke-width="2.262"/>
+      </g>
+      <path d="M129 -61 L158 -63 L211 -117 Q226 -124 236 -113 L247 -92 L258 -68 Q274 -55 280 -26 L260 -17 L221 -78 L195 -33 Q181 -8 160 -8 L129 -16Z" fill="url(#jeans1)" stroke="#ead8ff" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M159 -25 L162 -51 L175 -49 M168 -60 L206 -94 M202 -76 L188 -55 M217 -86 L210 -90 M229 -107 L232 -99 M244 -72 L251 -73 M258 -28 L276 -35 M152 -56 Q154 -47 164 -44" fill="none" stroke="#d5b9f5" stroke-width="2.145"/>
+      </g>
+      <g opacity="0.16">
+        <path d="M169 -66 L211 -110 Q216 -114 222 -113 L194 -87Z" fill="#d3aeff"/>
+      </g>
+      <path d="M260 -17 L279 -27 Q286 -16 303 -14 L314 -11 Q328 -4 315 -2 L278 -1 Q260 2 260 -17Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M270 -13 L274 -7 M299 -10 L311 -7" fill="none" stroke="#d5b9f5" stroke-width="2.145"/>
+      </g>
+      <path d="M21 -51 L32 -68 Q52 -77 83 -71 L121 -63 L148 -61 L144 -8 L97 -9 L58 -2 Q31 2 24 -19Z" fill="url(#shirt1)" stroke="#ead8ff" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M34 -65 Q38 -53 26 -41 M73 -67 L78 -44 M131 -58 L126 -27 M138 -53 L135 -41 M95 -53 L98 -32" fill="none" stroke="#d5b9f5" stroke-width="2.145"/>
+      </g>
+      <g opacity="0.16">
+        <path d="M35 -66 Q63 -77 89 -65 L60 -66 L40 -59Z" fill="#d3aeff"/>
+      </g>
+      <use href="#head-a" transform="translate(0 -30) rotate(-90)"/>
+      <path d="M62 -30 L99 -30 Q116 -33 137 -24 L165 -18 Q184 -18 189 -12 L198 -9 Q206 -3 195 -2 L178 -1 L153 -3 L124 -3 Q110 -2 100 -5 Q87 -1 65 -4Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M101 -10 L104 -18 M157 -16 L156 -6 M171 -10 L187 -11 M182 -6 L197 -6 M115 -23 L133 -20" fill="none" stroke="#d5b9f5" stroke-width="2.145"/>
+      </g>
+      <path d="M72 -39 Q45 -51 37 -35 Q28 -21 42 -8 Q50 0 77 -3 L82 -37Z" fill="url(#shirt1)" stroke="#ead8ff" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M76 -35 L72 -5 M44 -16 Q51 -9 64 -11 M56 -39 L67 -35" fill="none" stroke="#d5b9f5" stroke-width="2.145"/>
+      </g>
+    </g>
+
+    <g id="flat-a">
+      <path d="M129 -65 L173 -65 Q208 -66 234 -61 L286 -64 L299 -84 Q311 -99 312 -81 L313 -48 Q311 -40 282 -42 L194 -30 L135 -31Z" fill="url(#distant1)" stroke="#b39bd9" stroke-width="3.315"/>
+      <g opacity="0.85">
+        <path d="M228 -56 L230 -48 M283 -62 L282 -46 M298 -57 L300 -47 M302 -76 L305 -83" fill="none" stroke="#b39bd9" stroke-width="2.262"/>
+      </g>
+      <path d="M128 -57 L174 -56 L238 -38 Q262 -40 299 -24 L299 -4 L237 -4 L211 -10 L183 -7 Q142 -3 132 -17Z" fill="url(#jeans1)" stroke="#ead8ff" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M151 -43 L167 -35 M221 -33 L225 -23 M232 -22 L239 -31 M251 -30 L272 -25 M291 -24 L290 -10 M154 -51 Q168 -52 171 -45" fill="none" stroke="#d5b9f5" stroke-width="2.145"/>
+      </g>
+      <path d="M299 -24 L303 -34 L313 -52 Q322 -63 324 -50 L320 -17 Q322 3 310 0 L298 -4Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M306 -10 L312 -10 M317 -42 L319 -51" fill="none" stroke="#d5b9f5" stroke-width="2.145"/>
+      </g>
+      <path d="M21 -51 L32 -68 Q52 -77 83 -71 L121 -63 L148 -61 L144 -8 L97 -9 L58 -2 Q31 2 24 -19Z" fill="url(#shirt1)" stroke="#ead8ff" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M34 -65 Q38 -53 26 -41 M73 -67 L78 -44 M131 -58 L126 -27 M138 -53 L135 -41 M95 -53 L98 -32" fill="none" stroke="#d5b9f5" stroke-width="2.145"/>
+      </g>
+      <g opacity="0.16">
+        <path d="M35 -66 Q63 -77 89 -65 L60 -66 L40 -59Z" fill="#d3aeff"/>
+      </g>
+      <use href="#head-a" transform="translate(0 -30) rotate(-90)"/>
+      <path d="M62 -30 L99 -30 Q116 -33 137 -24 L165 -18 Q184 -18 189 -12 L198 -9 Q206 -3 195 -2 L178 -1 L153 -3 L124 -3 Q110 -2 100 -5 Q87 -1 65 -4Z" fill="url(#face1)" stroke="#ead8ff" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M101 -10 L104 -18 M157 -16 L156 -6 M171 -10 L187 -11 M182 -6 L197 -6 M115 -23 L133 -20" fill="none" stroke="#d5b9f5" stroke-width="2.145"/>
+      </g>
+      <path d="M72 -39 Q45 -51 37 -35 Q28 -21 42 -8 Q50 0 77 -3 L82 -37Z" fill="url(#shirt1)" stroke="#ead8ff" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M76 -35 L72 -5 M44 -16 Q51 -9 64 -11 M56 -39 L67 -35" fill="none" stroke="#d5b9f5" stroke-width="2.145"/>
+      </g>
+    </g>
+
+    <g id="mat">
+      <path d="M-44 3 H335" fill="none" stroke="#c497c3" stroke-width="2.4"/>
+      <ellipse cx="122" cy="1" rx="184" ry="9" fill="url(#shadow0)"/>
+    </g>
+  </defs>
+
+  <!-- Card diagrams -->
+  <g id="opposite" class="pose">
+    <title>双人反向</title>
+    <g>
+      <use href="#role-me" transform="translate(33 74)"/>
+      <use href="#role-a" transform="translate(607 326)"/>
+      <use href="#crescent" transform="translate(320 200) scale(0.8)"/>
+      <path d="M398 27 Q310 9 222 27" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(222 27) rotate(169) scale(0.83)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+      <path d="M242 373 Q330 391 418 373" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(418 373) rotate(-11) scale(0.83)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+      <g transform="translate(33 29) scale(5)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <ellipse cx="473" cy="22" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <g transform="translate(556 11) scale(4)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g transform="translate(50 135) scale(3.6)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g transform="translate(577 129) scale(4.4)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g transform="translate(62 271) scale(4)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g transform="translate(590 263) scale(4)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g transform="translate(606 368) scale(5)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <ellipse cx="164" cy="374" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <g transform="translate(72 383) scale(4)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g opacity="0.47">
+        <path d="M16 200 H269 M371 200 H624" fill="none" stroke="#d2a9cc" stroke-width="1.65" stroke-dasharray="2 8"/>
+      </g>
+    </g>
+    <g>
+      <use href="#side-me"/>
+    </g>
+    <g>
+      <g transform="translate(640 400) rotate(180)">
+        <use href="#side-a"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="circle" class="pose">
+    <title>三人围圈</title>
+    <g>
+      <g opacity="0.4">
+        <ellipse cx="320" cy="262" rx="230" ry="64" fill="none" stroke="#e5cefa" stroke-width="2" stroke-dasharray="3 10"/>
+      </g>
+      <g transform="translate(110 341)">
+        <ellipse cx="0" cy="0" rx="98.55" ry="17" fill="url(#shadow2)"/>
+        <g opacity="0.58">
+          <ellipse cx="0" cy="0" rx="73" ry="10" fill="none" stroke="#d995c0" stroke-width="1.4"/>
+        </g>
+        <g opacity="0.64">
+          <ellipse cx="0" cy="0" rx="58.4" ry="5" fill="#412e4b"/>
+        </g>
+      </g>
+      <g transform="translate(527 341)">
+        <ellipse cx="0" cy="0" rx="98.55" ry="17" fill="url(#shadow1)"/>
+        <g opacity="0.58">
+          <ellipse cx="0" cy="0" rx="73" ry="10" fill="none" stroke="#b39bd9" stroke-width="1.4"/>
+        </g>
+        <g opacity="0.64">
+          <ellipse cx="0" cy="0" rx="58.4" ry="5" fill="#372c4e"/>
+        </g>
+      </g>
+      <g transform="translate(320 213)">
+        <ellipse cx="0" cy="0" rx="83.7" ry="15.3" fill="url(#shadow0)"/>
+        <g opacity="0.58">
+          <ellipse cx="0" cy="0" rx="62" ry="9" fill="none" stroke="#de9faa" stroke-width="1.4"/>
+        </g>
+        <g opacity="0.64">
+          <ellipse cx="0" cy="0" rx="49.6" ry="4.5" fill="#3e2b43"/>
+        </g>
+      </g>
+      <use href="#crescent" transform="translate(319 273) scale(1.05)"/>
+      <g transform="translate(52 57) scale(5)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <ellipse cx="130" cy="28" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <g transform="translate(154 63) scale(6)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#f7cbbc"/>
+      </g>
+      <ellipse cx="201" cy="153" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <g transform="translate(412 56) scale(6)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#f7cbbc"/>
+      </g>
+      <ellipse cx="520" cy="54" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <g transform="translate(580 67) scale(5)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g transform="translate(399 248) scale(4)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <ellipse cx="256" cy="265" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <g transform="translate(282 315) scale(4)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g transform="translate(560 365) scale(5)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g transform="translate(73 373) scale(4)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+    </g>
+    <g>
+      <g transform="translate(320 36) scale(.60)">
+        <use href="#three-quarter"/>
+      </g>
+    </g>
+    <g>
+      <g transform="translate(527 123) scale(-.8 .8)">
+        <use href="#stand-a"/>
+      </g>
+    </g>
+    <g>
+      <g transform="translate(107 110) scale(.78)">
+        <path d="M23 34 Q53 26 59 51 L69 96 L75 153 Q82 167 73 177 L65 183 Q59 185 56 173 Q47 173 52 156 L39 106 L12 65Z" fill="url(#distant2)" stroke="#d995c0" stroke-width="4.324"/>
+        <g opacity="0.85">
+          <path d="M34 82 L62 74 M43 75 L61 69 M53 154 L72 151 M64 165 L63 176 M46 102 L63 100" fill="none" stroke="#d995c0" stroke-width="2.6679999999999997"/>
+        </g>
+        <path d="M-6 127 L28 115 Q41 130 38 160 L37 201 Q46 217 42 266 L49 274 L65 280 Q74 293 42 290 Q22 291 20 284 L22 269 Q20 248 12 222 L7 198 L-8 158Z" fill="url(#distant2)" stroke="#d995c0" stroke-width="4.324"/>
+        <g opacity="0.85">
+          <path d="M23 266 L41 263 M38 277 Q48 286 58 285 M20 197 L31 193 M19 238 L31 259 M31 135 L29 151" fill="none" stroke="#d995c0" stroke-width="2.6679999999999997"/>
+        </g>
+        <path d="M-34 119 L4 122 L6 143 L-3 166 L-15 211 Q-11 234 -30 277 L-33 294 Q-37 302 -53 299 Q-60 297 -52 277 Q-49 257 -49 240 Q-48 222 -43 205 L-40 176 Q-42 128 -34 119Z" fill="url(#jeans2)" stroke="#ffdae8" stroke-width="4.6"/>
+        <g opacity="0.9">
+          <path d="M-52 274 L-28 278 M-39 208 Q-33 214 -23 210 M-31 224 L-40 253 M-27 199 L-24 157 M-53 287 Q-47 288 -43 284" fill="none" stroke="#f4bfdc" stroke-width="2.53"/>
+        </g>
+        <path d="M-20 28 L-45 35 Q-63 40 -54 65 L-39 105 L-41 128 Q0 138 40 125 L39 100 L51 69 Q60 36 35 33 L12 26Z" fill="url(#shirt2)" stroke="#ffdae8" stroke-width="4.6"/>
+        <g opacity="0.13">
+          <path d="M-39 51 Q-32 35 -12 33 L-2 46 Q-22 37 -39 51Z" fill="#ecb0e6"/>
+        </g>
+        <g opacity="0.9">
+          <path d="M-18 54 Q10 63 42 50 M-23 68 L-14 92 M-30 118 L-2 123 M6 105 L22 115" fill="none" stroke="#f4bfdc" stroke-width="2.53"/>
+        </g>
+        <path d="M-22 8 L-23 32 Q-7 40 14 32 L14 22 L25 18 L30 9 L26 5 L25 -13 L-14 -14Z" fill="url(#face2)" stroke="#ffdae8" stroke-width="4.6"/>
+        <path d="M-20 16 Q-29 6 -30 -9 C-30 -31 -15 -35 2 -34 Q25 -34 27 -14 L26 -9 L17 -11 L15 1 Q13 -3 8 -2 Q2 1 8 10 L0 18 L-18 16Z" fill="url(#hair2)" stroke="#ffdae8" stroke-width="4.324"/>
+        <g opacity="0.9">
+          <path d="M-23 -12 Q-17 -26 0 -27 M-19 2 Q-11 7 -2 6 M-19 22 Q-8 26 9 22 M-23 37 Q0 45 20 35 M14 17 L23 15 M10 4 L12 6" fill="none" stroke="#f4bfdc" stroke-width="2.4379999999999997"/>
+        </g>
+        <path d="M-59 66 Q-69 81 -71 105 Q-78 127 -75 149 L-78 165 Q-79 179 -66 185 Q-59 186 -58 176 Q-52 177 -54 170 L-57 159 L-46 106 L-23 72Z" fill="url(#face2)" stroke="#ffdae8" stroke-width="4.6"/>
+        <g opacity="0.9">
+          <path d="M-70 159 L-59 162 M-67 172 L-65 181 M-57 105 L-65 104 M-60 116 L-63 135" fill="none" stroke="#f4bfdc" stroke-width="2.53"/>
+        </g>
+        <path d="M-28 37 Q-49 24 -59 50 L-70 79 L-29 90 L-21 68" fill="url(#shirt2)" stroke="#ffdae8" stroke-width="4.6"/>
+        <g opacity="0.9">
+          <path d="M-63 72 L-29 82 M-36 46 Q-45 50 -47 59" fill="none" stroke="#f4bfdc" stroke-width="2.53"/>
+        </g>
+      </g>
+    </g>
+    <g>
+      <path d="M388 100 Q461 110 472 161" fill="none" stroke="#ffd5b8" stroke-width="4.3"/>
+      <g transform="translate(472 161) rotate(73) scale(1.2)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="4.7"/>
+      </g>
+      <path d="M432 338 Q320 399 208 338" fill="none" stroke="#ffd5b8" stroke-width="4.3"/>
+      <g transform="translate(208 338) rotate(-153) scale(1.2)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="4.7"/>
+      </g>
+      <path d="M185 164 Q202 112 250 100" fill="none" stroke="#ffd5b8" stroke-width="4.3"/>
+      <g transform="translate(250 100) rotate(-12) scale(1.2)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="4.7"/>
+      </g>
+      <use href="#role-me" transform="translate(239 44)"/>
+      <use href="#role-a" transform="translate(598 109)"/>
+      <use href="#role-b" transform="translate(38 102)"/>
+    </g>
+  </g>
+
+  <g id="center-kneel" class="pose">
+    <title>左右站位</title>
+    <g>
+      <use href="#crescent" transform="translate(320 31) scale(0.85)"/>
+      <g transform="translate(35 39) scale(6)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#f7cbbc"/>
+      </g>
+      <ellipse cx="173" cy="49" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <g transform="translate(189 199) scale(5)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g transform="translate(401 174) scale(4)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g transform="translate(458 55) scale(6)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#f7cbbc"/>
+      </g>
+      <g transform="translate(615 178) scale(5)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <ellipse cx="602" cy="259" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <ellipse cx="48" cy="252" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <g transform="translate(30 120) scale(4.5)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g transform="translate(106 322)">
+        <ellipse cx="0" cy="0" rx="101.25" ry="17" fill="url(#shadow1)"/>
+        <g opacity="0.58">
+          <ellipse cx="0" cy="0" rx="75" ry="10" fill="none" stroke="#b39bd9" stroke-width="1.4"/>
+        </g>
+        <g opacity="0.64">
+          <ellipse cx="0" cy="0" rx="60" ry="5" fill="#372c4e"/>
+        </g>
+      </g>
+      <g transform="translate(532 322)">
+        <ellipse cx="0" cy="0" rx="101.25" ry="17" fill="url(#shadow2)"/>
+        <g opacity="0.58">
+          <ellipse cx="0" cy="0" rx="75" ry="10" fill="none" stroke="#d995c0" stroke-width="1.4"/>
+        </g>
+        <g opacity="0.64">
+          <ellipse cx="0" cy="0" rx="60" ry="5" fill="#412e4b"/>
+        </g>
+      </g>
+      <g transform="translate(334 330)">
+        <ellipse cx="0" cy="0" rx="147.15" ry="17" fill="url(#shadow0)"/>
+        <g opacity="0.58">
+          <ellipse cx="0" cy="0" rx="109" ry="10" fill="none" stroke="#de9faa" stroke-width="1.4"/>
+        </g>
+        <g opacity="0.64">
+          <ellipse cx="0" cy="0" rx="87.2" ry="5" fill="#3e2b43"/>
+        </g>
+      </g>
+      <g opacity="0.28">
+        <path d="M25 317 H615" fill="none" stroke="#e5cefa" stroke-width="1.5" stroke-dasharray="3 10"/>
+      </g>
+    </g>
+    <g>
+      <g transform="translate(107 48) scale(.99 .99)">
+        <use href="#stand-a"/>
+      </g>
+    </g>
+    <g>
+      <g transform="translate(532 48) scale(-1.07 .99)">
+        <use href="#stand-b"/>
+      </g>
+    </g>
+    <g>
+      <use href="#kneeling"/>
+    </g>
+    <g>
+      <path d="M251 119 Q217 90 180 119" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(180 119) rotate(148) scale(1)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+      <path d="M385 119 Q420 90 458 119" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(458 119) rotate(32) scale(1)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+      <use href="#role-a" transform="translate(107 368)"/>
+      <use href="#role-me" transform="translate(322 368)"/>
+      <use href="#role-b" transform="translate(532 368)"/>
+    </g>
+  </g>
+
+  <g id="queue" class="pose">
+    <title>多人排队</title>
+    <g>
+      <use href="#contact"/>
+      <g transform="translate(32 116) scale(5)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <ellipse cx="56" cy="162" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <g transform="translate(273 24) scale(4)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <g transform="translate(578 134) scale(6)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#f7cbbc"/>
+      </g>
+      <ellipse cx="478" cy="93" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <ellipse cx="592" cy="210" rx="1.5" ry="1.5" fill="#c59fbe"/>
+      <g transform="translate(471 23) scale(4)">
+        <path d="M0 -1 Q.1 -.12 .7 0 Q.1 .12 0 1 Q-.1 .12 -.7 0 Q-.1 -.12 0 -1Z" fill="#caafcf"/>
+      </g>
+      <use href="#crescent" transform="translate(535 62) scale(0.9)"/>
+    </g>
+    <use href="#supporting"/>
+    <g>
+      <use href="#palm-knee"/>
+    </g>
+    <g>
+      <path d="M21 305 H619" fill="none" stroke="url(#fade)" stroke-width="1.4"/>
+      <g transform="translate(116 323)">
+        <path d="M-45 10 L-44 3 L-40 5 Q-32 -3 -25 6 L-24 14 L-34 24 L-41 21 L-44 15Z" fill="none" stroke="#e5cefa" stroke-width="3.15"/>
+        <path d="M-44 11 L-43 5 Q-32 -4 -25 6 L-26 14 L-35 10Z" fill="#e5cefa"/>
+        <path d="M-26 14 L-20 7 Q-17 0 -7 2 Q6 6 21 3 Q31 2 32 12 L24 37 L40 43 L41 48 L13 48 Q7 47 9 42 L15 21 Q2 24 -10 20 L-13 46 L-31 46 L-31 42 L-22 39 L-21 19" fill="none" stroke="#e5cefa" stroke-width="3.5"/>
+        <g opacity="0.53">
+          <path d="M13 11 L8 32 H7 M-19 22 L-26 33 H-32" fill="none" stroke="#e5cefa" stroke-width="2.4"/>
+        </g>
+      </g>
+      <g transform="translate(253 323)">
+        <path d="M-45 10 L-44 3 L-40 5 Q-32 -3 -25 6 L-24 14 L-34 24 L-41 21 L-44 15Z" fill="none" stroke="#ffd5dc" stroke-width="3.15"/>
+        <path d="M-44 12 L-46 3 L-40 5 Q-28 -5 -24 9 L-32 12 L-35 9Z" fill="#ffd5dc"/>
+        <path d="M-26 14 L-20 7 Q-17 0 -7 2 Q6 6 21 3 Q31 2 32 12 L24 37 L40 43 L41 48 L13 48 Q7 47 9 42 L15 21 Q2 24 -10 20 L-13 46 L-31 46 L-31 42 L-22 39 L-21 19" fill="none" stroke="#ffd5dc" stroke-width="3.5"/>
+        <g opacity="0.53">
+          <path d="M13 11 L8 32 H7 M-19 22 L-26 33 H-32" fill="none" stroke="#ffd5dc" stroke-width="2.4"/>
+        </g>
+      </g>
+      <g transform="translate(390 323)">
+        <path d="M-45 10 L-44 3 L-40 5 Q-32 -3 -25 6 L-24 14 L-34 24 L-41 21 L-44 15Z" fill="none" stroke="#e5cefa" stroke-width="3.15"/>
+        <path d="M-44 11 L-43 5 Q-32 -4 -25 6 L-26 14 L-35 10Z" fill="#e5cefa"/>
+        <path d="M-26 14 L-20 7 Q-17 0 -7 2 Q6 6 21 3 Q31 2 32 12 L24 37 L40 43 L41 48 L13 48 Q7 47 9 42 L15 21 Q2 24 -10 20 L-13 46 L-31 46 L-31 42 L-22 39 L-21 19" fill="none" stroke="#e5cefa" stroke-width="3.5"/>
+        <g opacity="0.53">
+          <path d="M13 11 L8 32 H7 M-19 22 L-26 33 H-32" fill="none" stroke="#e5cefa" stroke-width="2.4"/>
+        </g>
+      </g>
+      <g transform="translate(527 323)">
+        <path d="M-45 10 L-44 3 L-40 5 Q-32 -3 -25 6 L-24 14 L-34 24 L-41 21 L-44 15Z" fill="none" stroke="#ffd5dc" stroke-width="3.15"/>
+        <path d="M-44 12 L-46 3 L-40 5 Q-28 -5 -24 9 L-32 12 L-35 9Z" fill="#ffd5dc"/>
+        <path d="M-26 14 L-20 7 Q-17 0 -7 2 Q6 6 21 3 Q31 2 32 12 L24 37 L40 43 L41 48 L13 48 Q7 47 9 42 L15 21 Q2 24 -10 20 L-13 46 L-31 46 L-31 42 L-22 39 L-21 19" fill="none" stroke="#ffd5dc" stroke-width="3.5"/>
+        <g opacity="0.53">
+          <path d="M13 11 L8 32 H7 M-19 22 L-26 33 H-32" fill="none" stroke="#ffd5dc" stroke-width="2.4"/>
+        </g>
+      </g>
+      <g transform="translate(181 346)">
+        <path d="M14 0 H-14" fill="none" stroke="#fff0d7" stroke-width="3"/>
+        <g transform="translate(-14 0) rotate(180) scale(0.72)">
+          <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#fff0d7" stroke-width="3.4"/>
+        </g>
+      </g>
+      <g transform="translate(318 346)">
+        <path d="M14 0 H-14" fill="none" stroke="#fff0d7" stroke-width="3"/>
+        <g transform="translate(-14 0) rotate(180) scale(0.72)">
+          <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#fff0d7" stroke-width="3.4"/>
+        </g>
+      </g>
+      <g transform="translate(455 346)">
+        <path d="M14 0 H-14" fill="none" stroke="#fff0d7" stroke-width="3"/>
+        <g transform="translate(-14 0) rotate(180) scale(0.72)">
+          <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#fff0d7" stroke-width="3.4"/>
+        </g>
+      </g>
+      <text x="37" y="355" fill="#fff0d7" font-family="'Songti SC','STSong','Noto Serif CJK SC',serif" font-size="22" font-weight="600" text-anchor="middle">队首</text>
+      <text x="604" y="355" fill="#fff0d7" font-family="'Songti SC','STSong','Noto Serif CJK SC',serif" font-size="22" font-weight="600" text-anchor="middle">队尾</text>
+    </g>
+  </g>
+
+  <g id="face" class="pose">
+    <title>相对站立</title>
+    <use href="#stage"/>
+    <use href="#pad-me" transform="translate(170 325)"/>
+    <use href="#stand-me" transform="translate(170 47)"/>
+    <use href="#role-me" transform="translate(170 365)"/>
+    <use href="#pad-a" transform="translate(470 325)"/>
+    <use href="#stand-a" transform="translate(470 47) scale(-1 1)"/>
+    <use href="#role-a" transform="translate(470 365)"/>
+    <use href="#inward"/>
+  </g>
+
+  <g id="behind" class="pose">
+    <title>同向站立</title>
+    <use href="#stage"/>
+    <use href="#pad-me" transform="translate(170 325)"/>
+    <use href="#stand-me" transform="translate(170 47)"/>
+    <use href="#role-me" transform="translate(170 365)"/>
+    <use href="#pad-a" transform="translate(470 325)"/>
+    <use href="#stand-a" transform="translate(470 47)"/>
+    <use href="#role-a" transform="translate(470 365)"/>
+    <g transform="translate(320 126)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="same-side" class="pose">
+    <title>同向侧卧</title>
+    <use href="#night"/>
+    <use href="#crescent" transform="translate(322 196) scale(0.72)"/>
+    <g opacity="0.42">
+      <path d="M22 196 H270 M375 196 H610" fill="none" stroke="#e5cefa" stroke-width="1.5" stroke-dasharray="3 9"/>
+    </g>
+    <use href="#role-a" transform="translate(33 87)"/>
+    <use href="#role-me" transform="translate(33 300)"/>
+    <use href="#side-a" transform="translate(0 -2)"/>
+    <use href="#side-me" transform="translate(0 204)"/>
+    <path d="M590 66 v56" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+    <g transform="translate(590 122) rotate(90) scale(1)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+    </g>
+    <path d="M590 268 v56" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+    <g transform="translate(590 324) rotate(90) scale(1)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+    </g>
+  </g>
+
+  <g id="hands-knees" class="pose">
+    <title>手膝撑地</title>
+    <use href="#crescent" transform="translate(535 62) scale(0.9)"/>
+    <use href="#night"/>
+    <use href="#contact" transform="translate(0 26)"/>
+    <use href="#supporting" transform="translate(0 26)"/>
+    <use href="#palm-knee" transform="translate(0 26)"/>
+    <use href="#role-me" transform="translate(322 363)"/>
+  </g>
+
+  <g id="kneel-pair" class="pose">
+    <title>跪坐在前</title>
+    <use href="#stage"/>
+    <use href="#pad-a" transform="translate(163 325)"/>
+    <use href="#stand-a" transform="translate(163 47)"/>
+    <use href="#role-a" transform="translate(163 365)"/>
+    <use href="#pad-me" transform="translate(433 326) scale(1.43)"/>
+    <use href="#role-me" transform="translate(433 365)"/>
+    <use href="#kneeling" transform="translate(433 326) translate(-326 -331)"/>
+    <g transform="translate(317 119) scale(-1 1)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="kneel-up" class="pose">
+    <title>跪姿抬头</title>
+    <use href="#stage"/>
+    <use href="#pad-a" transform="translate(163 325)"/>
+    <use href="#stand-a" transform="translate(163 47)"/>
+    <use href="#role-a" transform="translate(163 365)"/>
+    <use href="#pad-me" transform="translate(433 326) scale(1.43)"/>
+    <use href="#role-me" transform="translate(433 365)"/>
+    <use href="#look-up" transform="translate(433 326) translate(-326 -331)"/>
+    <path d="M347 140 Q305 94 249 82" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+    <g transform="translate(249 82) rotate(-170) scale(1.12)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+    </g>
+  </g>
+
+  <g id="kneel" class="pose">
+    <title>双膝跪坐</title>
+    <use href="#night"/>
+    <use href="#baseline"/>
+    <use href="#crescent" transform="translate(471 66) scale(0.9)"/>
+    <use href="#pad-me" transform="translate(321 325) scale(1.62)"/>
+    <use href="#kneeling" transform="translate(321 325) scale(1.16) translate(-326 -331)"/>
+    <use href="#role-me" transform="translate(321 365)"/>
+  </g>
+
+  <g id="center-stand" class="pose">
+    <title>居中站立</title>
+    <use href="#sides"/>
+    <use href="#pad-me" transform="translate(320 325)"/>
+    <use href="#three-quarter" transform="translate(320 55) scale(0.9)"/>
+    <g transform="translate(207 139) scale(-1 1)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+    <g transform="translate(433 139)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="two-ahead" class="pose">
+    <title>两人在前</title>
+    <use href="#group"/>
+    <use href="#pad-me" transform="translate(321 330)"/>
+    <use href="#three-quarter" transform="translate(320 136) scale(0.65)"/>
+    <use href="#role-me" transform="translate(321 365)"/>
+    <g transform="translate(195 156)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+    <g transform="translate(445 156) scale(-1 1)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="trio" class="pose">
+    <title>三人站位</title>
+    <use href="#group"/>
+    <use href="#pad-me" transform="translate(321 328)"/>
+    <use href="#three-quarter" transform="translate(320 128) scale(-0.66 0.66)"/>
+    <use href="#role-me" transform="translate(321 365)"/>
+    <g transform="translate(218 200) scale(-1 1)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+    <g transform="translate(419 200) scale(-1 1)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="group-kneel" class="pose">
+    <title>居中跪坐</title>
+    <use href="#group"/>
+    <use href="#pad-me" transform="translate(322 330) scale(1.28)"/>
+    <use href="#look-up" transform="translate(321 330) scale(0.88) translate(-326 -331)"/>
+    <use href="#role-me" transform="translate(322 365)"/>
+  </g>
+
+  <g id="support-me" class="pose">
+    <title>背向搭档</title>
+    <use href="#stage"/>
+    <use href="#pad-a" transform="translate(544 325)"/>
+    <use href="#stand-a" transform="translate(544 47) scale(-1 1)"/>
+    <use href="#role-a" transform="translate(544 365)"/>
+    <use href="#pad-me" transform="translate(223 323) scale(2.39)"/>
+    <use href="#supporting" transform="translate(224 324) scale(0.695) translate(-321 -258)"/>
+    <use href="#role-me" transform="translate(222 365)"/>
+    <g transform="translate(422 142) scale(-1 1)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="support-a" class="pose">
+    <title>搭档在前</title>
+    <use href="#stage"/>
+    <use href="#pad-me" transform="translate(544 325)"/>
+    <use href="#stand-me" transform="translate(544 47) scale(-1 1)"/>
+    <use href="#role-me" transform="translate(544 365)"/>
+    <use href="#pad-a" transform="translate(223 323) scale(2.39)"/>
+    <use href="#supporting-a" transform="translate(224 324) scale(0.695) translate(-321 -258)"/>
+    <use href="#role-a" transform="translate(222 365)"/>
+    <g transform="translate(422 142) scale(-1 1)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="between" class="pose">
+    <title>前后站位</title>
+    <use href="#sides"/>
+    <use href="#crescent" transform="translate(320 61) scale(0.9)"/>
+    <use href="#pad-me" transform="translate(322 324) scale(1.83)"/>
+    <use href="#supporting" transform="translate(320 323) scale(0.545) translate(-321 -258)"/>
+    <g transform="translate(251 161) scale(-1 1)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+    <g transform="translate(396 161)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="tilt" class="pose">
+    <title>抬头相对</title>
+    <use href="#stage"/>
+    <use href="#pad-a" transform="translate(469 325)"/>
+    <use href="#stand-a" transform="translate(469 47) scale(-1 1)"/>
+    <use href="#role-a" transform="translate(469 365)"/>
+    <use href="#pad-me" transform="translate(168 325)"/>
+    <use href="#tipped" transform="translate(168 47)"/>
+    <use href="#role-me" transform="translate(168 365)"/>
+    <path d="M235 106 Q241 56 273 32" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+    <g transform="translate(273 32) rotate(-39) scale(1)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+    </g>
+  </g>
+
+  <g id="hands-back" class="pose">
+    <title>双手背后</title>
+    <use href="#stage"/>
+    <use href="#pad-a" transform="translate(460 325)"/>
+    <use href="#stand-a" transform="translate(460 47) scale(-1 1)"/>
+    <use href="#role-a" transform="translate(460 365)"/>
+    <use href="#arms-back" transform="translate(197 47)"/>
+    <use href="#pad-me" transform="translate(197 325)"/>
+    <use href="#role-me" transform="translate(197 365)"/>
+    <path d="M91 112 Q84 150 126 181" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+    <g transform="translate(126 181) rotate(39) scale(1)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+    </g>
+  </g>
+
+  <g id="bend" class="pose">
+    <title>俯身向前</title>
+    <use href="#stage"/>
+    <use href="#pad-me" transform="translate(240 325)"/>
+    <use href="#pad-a" transform="translate(487 325)"/>
+    <use href="#stand-a" transform="translate(487 47) scale(-1 1)"/>
+    <use href="#role-a" transform="translate(487 365)"/>
+    <use href="#bending" transform="translate(240 47) scale(-1 1)"/>
+    <use href="#role-me" transform="translate(240 365)"/>
+    <path d="M116 52 Q50 82 46 153" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+    <g transform="translate(46 153) rotate(94) scale(1)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+    </g>
+  </g>
+
+  <g id="bend-between" class="pose">
+    <title>前后站位</title>
+    <use href="#sides"/>
+    <use href="#crescent" transform="translate(366 49) scale(0.9)"/>
+    <use href="#bending" transform="translate(368 60) scale(-0.95 0.95)"/>
+    <use href="#pad-me" transform="translate(368 325)"/>
+    <g transform="translate(424 123) scale(-1 1)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+    <path d="M277 43 Q204 50 188 123" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+    <g transform="translate(188 123) rotate(104) scale(1)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+    </g>
+  </g>
+
+  <g id="direction" class="pose">
+    <title>头部朝向</title>
+    <use href="#night"/>
+    <use href="#crescent" transform="translate(320 65) scale(1.08)"/>
+    <g transform="translate(173 183) scale(1 -1)">
+      <ellipse cx="0" cy="0" rx="91" ry="91" fill="url(#glow)"/>
+      <ellipse cx="0" cy="0" rx="85" ry="85" fill="none" stroke="#de9faa" stroke-width="1.4" stroke-dasharray="3 9"/>
+      <use href="#head-me" transform="translate(0 -19) scale(1.64)"/>
+      <path d="M-31 32 Q-54 34 -63 52 M19 34 Q50 39 55 55 M-32 36 Q-9 58 19 40" fill="none" stroke="#ffdfbf" stroke-width="5"/>
+    </g>
+    <g transform="translate(467 183) scale(-1 1)">
+      <ellipse cx="0" cy="0" rx="91" ry="91" fill="url(#glow)"/>
+      <ellipse cx="0" cy="0" rx="85" ry="85" fill="none" stroke="#b39bd9" stroke-width="1.4" stroke-dasharray="3 9"/>
+      <use href="#head-a" transform="translate(0 -19) scale(1.64)"/>
+      <path d="M-31 32 Q-54 34 -63 52 M19 34 Q50 39 55 55 M-32 36 Q-9 58 19 40" fill="none" stroke="#ead8ff" stroke-width="5"/>
+    </g>
+    <path d="M294 134 V232" fill="none" stroke="#ffd5b8" stroke-width="4"/>
+    <g transform="translate(294 232) rotate(90) scale(1.16)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="4.4"/>
+    </g>
+    <path d="M346 232 V134" fill="none" stroke="#e5cefa" stroke-width="4"/>
+    <g transform="translate(346 134) rotate(-90) scale(1.16)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#e5cefa" stroke-width="4.4"/>
+    </g>
+    <use href="#role-me" transform="translate(173 335)"/>
+    <use href="#role-a" transform="translate(467 335)"/>
+  </g>
+
+  <g id="center-seat" class="pose">
+    <title>居中坐姿</title>
+    <use href="#sides"/>
+    <use href="#sitting" transform="translate(348 66) scale(-0.93 0.93)"/>
+    <use href="#pad-me" transform="translate(316 325)"/>
+    <g transform="translate(213 136)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+    <g transform="translate(436 136) scale(-1 1)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="sit-behind" class="pose">
+    <title>前后坐姿</title>
+    <use href="#stage"/>
+    <use href="#sitting" transform="translate(138 47)"/>
+    <use href="#sitting-a" transform="translate(420 47)"/>
+    <use href="#pad-me" transform="translate(172 325)"/>
+    <use href="#pad-a" transform="translate(454 325)"/>
+    <use href="#role-me" transform="translate(172 365)"/>
+    <use href="#role-a" transform="translate(454 365)"/>
+    <g transform="translate(295 116)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="lean-a" class="pose">
+    <title>搭档后靠</title>
+    <use href="#stage"/>
+    <use href="#pad-me" transform="translate(160 325)"/>
+    <use href="#stand-me" transform="translate(160 47)"/>
+    <use href="#role-me" transform="translate(160 365)"/>
+    <use href="#leaning-a" transform="translate(476 47) scale(-1 1)"/>
+    <use href="#pad-a" transform="translate(447 325)"/>
+    <use href="#role-a" transform="translate(447 365)"/>
+    <path d="M551 22 Q597 39 599 95" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+    <g transform="translate(599 95) rotate(88) scale(1)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+    </g>
+  </g>
+
+  <g id="lean-me" class="pose">
+    <title>向后靠</title>
+    <use href="#stage"/>
+    <use href="#pad-a" transform="translate(483 325)"/>
+    <use href="#stand-a" transform="translate(483 47) scale(-1 1)"/>
+    <use href="#role-a" transform="translate(483 365)"/>
+    <use href="#leaning-me" transform="translate(195 47) scale(-1 1)"/>
+    <use href="#pad-me" transform="translate(171 325)"/>
+    <use href="#role-me" transform="translate(171 365)"/>
+    <path d="M270 92 Q309 117 315 175" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+    <g transform="translate(315 175) rotate(79) scale(1)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+    </g>
+  </g>
+
+  <g id="near-head" class="pose">
+    <title>仰卧站位</title>
+    <use href="#stage"/>
+    <use href="#pad-a" transform="translate(109 325)"/>
+    <use href="#stand-a" transform="translate(109 47)"/>
+    <use href="#role-a" transform="translate(109 365)"/>
+    <use href="#mat" transform="translate(252 317) scale(1.08)"/>
+    <use href="#flat" transform="translate(252 317) scale(1.08)"/>
+    <use href="#role-me" transform="translate(395.64 365)"/>
+    <path d="M171 130 Q224 140 240 211" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+    <g transform="translate(240 211) rotate(75) scale(1)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+    </g>
+  </g>
+
+  <g id="near-head-a" class="pose">
+    <title>搭档仰卧</title>
+    <use href="#stage"/>
+    <use href="#pad-me" transform="translate(109 325)"/>
+    <use href="#stand-me" transform="translate(109 47)"/>
+    <use href="#role-me" transform="translate(109 365)"/>
+    <use href="#mat" transform="translate(252 317) scale(1.08)"/>
+    <use href="#flat-a" transform="translate(252 317) scale(1.08)"/>
+    <use href="#role-a" transform="translate(395.64 365)"/>
+    <path d="M171 130 Q224 140 240 211" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+    <g transform="translate(240 211) rotate(75) scale(1)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+    </g>
+  </g>
+
+  <g id="near-feet" class="pose">
+    <title>仰卧站位</title>
+    <use href="#stage"/>
+    <use href="#pad-a" transform="translate(539 325)"/>
+    <use href="#stand-a" transform="translate(539 47) scale(-1 1)"/>
+    <use href="#role-a" transform="translate(539 365)"/>
+    <use href="#mat" transform="translate(68 317) scale(1.13)"/>
+    <use href="#flat" transform="translate(68 317) scale(1.13)"/>
+    <use href="#role-me" transform="translate(218.29 365)"/>
+    <g transform="translate(401 171) scale(-1 1)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="beside" class="pose">
+    <title>三人站位</title>
+    <use href="#night"/>
+    <use href="#crescent" transform="translate(366 56) scale(0.9)"/>
+    <use href="#pad-a" transform="translate(240 206)"/>
+    <use href="#stand-a" transform="translate(240 36.42) scale(0.61)"/>
+    <use href="#role-a" transform="translate(156 83)"/>
+    <use href="#pad-b" transform="translate(540 325)"/>
+    <use href="#stand-b" transform="translate(540 47) scale(-1 1)"/>
+    <use href="#role-b" transform="translate(540 365)"/>
+    <use href="#mat" transform="translate(72 314) scale(1.1)"/>
+    <use href="#flat" transform="translate(72 314) scale(1.1)"/>
+    <use href="#role-me" transform="translate(218.3 365)"/>
+    <g transform="translate(435 144) scale(-1 1)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="knees-up" class="pose">
+    <title>仰卧屈膝</title>
+    <use href="#stage"/>
+    <use href="#pad-a" transform="translate(533 325)"/>
+    <use href="#stand-a" transform="translate(533 47) scale(-1 1)"/>
+    <use href="#role-a" transform="translate(533 365)"/>
+    <use href="#mat" transform="translate(77 319) scale(1.12)"/>
+    <use href="#knees" transform="translate(77 319) scale(1.12)"/>
+    <use href="#role-me" transform="translate(225.96 365)"/>
+    <path d="M201 142 Q218 93 263 92" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+    <g transform="translate(263 92) rotate(-10) scale(1)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+    </g>
+  </g>
+
+  <g id="knees-a-up" class="pose">
+    <title>搭档屈膝</title>
+    <use href="#stage"/>
+    <use href="#pad-me" transform="translate(533 325)"/>
+    <use href="#stand-me" transform="translate(533 47) scale(-1 1)"/>
+    <use href="#role-me" transform="translate(533 365)"/>
+    <use href="#mat" transform="translate(77 319) scale(1.12)"/>
+    <use href="#knees-a" transform="translate(77 319) scale(1.12)"/>
+    <use href="#role-a" transform="translate(225.96 365)"/>
+    <path d="M201 142 Q218 93 263 92" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+    <g transform="translate(263 92) rotate(-10) scale(1)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+    </g>
+  </g>
+
+  <g id="knees-a-kneel" class="pose">
+    <title>仰卧与跪姿</title>
+    <use href="#night"/>
+    <use href="#crescent" transform="translate(280 60) scale(0.9)"/>
+    <use href="#baseline"/>
+    <use href="#pad-me" transform="translate(500 325) scale(1.25)"/>
+    <use href="#kneeling" transform="translate(500 326) scale(0.86) translate(-326 -331)"/>
+    <use href="#role-me" transform="translate(500 365)"/>
+    <use href="#mat" transform="translate(67 319) scale(0.95)"/>
+    <use href="#knees-a" transform="translate(67 319) scale(0.95)"/>
+    <use href="#role-a" transform="translate(193.35 365)"/>
+    <g transform="translate(368 136) scale(-1 1)">
+      <path d="M-31 6 Q0 -14 31 6" fill="none" stroke="#ffd5b8" stroke-width="3.5"/>
+      <g transform="translate(31 6) rotate(27) scale(1.05)">
+        <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="3.9"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="lift" class="pose">
+    <title>仰卧抬胯</title>
+    <use href="#night"/>
+    <use href="#crescent" transform="translate(510 54) scale(0.9)"/>
+    <rect x="39" y="276" width="562" height="53" fill="#453548" rx="21" stroke="#eab7dd" stroke-width="2.6"/>
+    <path d="M59 332 L54 354 H72 L80 332 M558 332 L565 354 H584 L579 332 M322 282 V324" fill="none" stroke="#eab7dd" stroke-width="2.5"/>
+    <g transform="translate(111 272) scale(1.41)">
+      <path d="M113 -102 L166 -159 Q177 -171 193 -156 L235 -56 Q253 -42 265 -37 Q277 -31 255 -29 L216 -29 L177 -116 L146 -62Z" fill="url(#distant0)" stroke="#de9faa" stroke-width="3.315"/>
+      <g opacity="0.85">
+        <path d="M161 -141 L176 -147 M211 -56 L229 -60 M210 -74 L201 -103" fill="none" stroke="#de9faa" stroke-width="2.262"/>
+      </g>
+      <path d="M111 -101 L146 -112 L211 -133 Q227 -136 236 -114 L280 -27 L260 -17 L210 -92 L156 -62 L123 -58Z" fill="url(#jeans0)" stroke="#ffdfbf" stroke-width="3.9"/>
+      <path d="M260 -17 L279 -27 Q286 -16 303 -14 L314 -11 Q328 -4 315 -2 L278 -1 Q260 2 260 -17Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M270 -13 L274 -7 M299 -10 L311 -7 M259 -30 L274 -36 M222 -126 L226 -116 M203 -99 L192 -100 M142 -102 L155 -94 L162 -77 M150 -110 L179 -115 M163 -97 L198 -113 M244 -74 L250 -77" fill="none" stroke="#f9bfa9" stroke-width="2.145"/>
+      </g>
+      <g transform="rotate(-23 54 -33)">
+        <path d="M21 -51 L32 -68 Q52 -77 83 -71 L121 -63 L148 -61 L144 -8 L97 -9 L58 -2 Q31 2 24 -19Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.9"/>
+        <g opacity="0.9">
+          <path d="M34 -65 Q38 -53 26 -41 M73 -67 L78 -44 M131 -58 L126 -27 M138 -53 L135 -41 M95 -53 L98 -32" fill="none" stroke="#f9bfa9" stroke-width="2.145"/>
+        </g>
+        <g opacity="0.16">
+          <path d="M35 -66 Q63 -77 89 -65 L60 -66 L40 -59Z" fill="#f8c19e"/>
+        </g>
+      </g>
+      <use href="#head-me" transform="translate(0 -30) rotate(-90)"/>
+      <path d="M62 -30 L99 -30 Q116 -33 137 -24 L165 -18 Q184 -18 189 -12 L198 -9 Q206 -3 195 -2 L178 -1 L153 -3 L124 -3 Q110 -2 100 -5 Q87 -1 65 -4Z" fill="url(#face0)" stroke="#ffdfbf" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M101 -10 L104 -18 M157 -16 L156 -6 M171 -10 L187 -11 M182 -6 L197 -6 M115 -23 L133 -20" fill="none" stroke="#f9bfa9" stroke-width="2.145"/>
+      </g>
+      <path d="M72 -39 Q45 -51 37 -35 Q28 -21 42 -8 Q50 0 77 -3 L82 -37Z" fill="url(#shirt0)" stroke="#ffdfbf" stroke-width="3.9"/>
+      <g opacity="0.9">
+        <path d="M76 -35 L72 -5 M44 -16 Q51 -9 64 -11 M56 -39 L67 -35" fill="none" stroke="#f9bfa9" stroke-width="2.145"/>
+      </g>
+    </g>
+    <use href="#role-me" transform="translate(316 365)"/>
+    <path d="M250 117 Q245 89 258 53" fill="none" stroke="#ffd5b8" stroke-width="4.1"/>
+    <g transform="translate(258 53) rotate(-73) scale(1.2)">
+      <path d="M-16 -9 L0 0 L-16 9" fill="none" stroke="#ffd5b8" stroke-width="4.5"/>
+    </g>
+  </g>
+</svg>

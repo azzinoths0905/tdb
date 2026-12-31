@@ -1,4 +1,4 @@
-import { changeDeck, decksKey, loadDecks } from "./storage.js?v=21";
+import { changeDeck, decksKey, loadDecks } from "./storage.js?v=22";
 
 const byId = id => document.getElementById(id);
 

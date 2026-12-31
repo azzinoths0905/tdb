@@ -277,7 +277,7 @@ body:has(main[data-screen="game"]) .top {flex:none;margin-block:0}
 body:has(main[data-screen="game"]) #install,
 body:has(main.immersive) .top,main.immersive .gamebar,main.immersive #reset {display:none}
 #immerse {display:flex;align-items:center;gap:6px;border-color:#dbc1d358}
-#immerse svg,#undo svg,#save-deck svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#immerse svg,#undo svg,#save-deck svg,.pose-expand svg,#pose-sheet svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 main[data-screen="game"] {
   flex:1;min-height:0;display:flex;align-items:center;
   margin-block:0;padding-block:clamp(10px,2svh,26px);
@@ -299,6 +299,84 @@ main[data-screen="game"] .play {height:100%;display:flex;flex-direction:column;g
 #flip,.card-scroll {touch-action:pan-y pinch-zoom}
 .card-scroll {display:flex;flex-direction:column;min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;gap:12px}
 .card-scroll > * {flex-shrink:0}
+/* Give spare vertical space to the drawing. On short screens keep the
+   text and timer visible with a compact button to open the same image. */
+.card-scroll:has(.pose-slot:not([hidden])) {container:illustrated / size;gap:6px}
+.pose-slot {
+  container:pose / size;flex:0 1 184px;min-height:44px;margin-top:auto;
+  display:grid;place-items:center;grid-template:100% / 100%;
+}
+.pose-slot:not([hidden]) + .card-center {margin-top:0}
+.pose-slot:not([hidden]) + .card-center .prompt {margin:4px 0;text-wrap:balance;text-spacing-trim:space-all}
+.pose-open {
+  background:transparent;color:var(--card-tone);padding:0;border:0;border-radius:12px;
+  height:100%;width:100%;display:grid;place-items:center;cursor:zoom-in;
+}
+.pose-open > * {pointer-events:none;grid-area:1 / 1}
+.pose-expand {display:flex;align-items:center;gap:5px;font-size:.85rem;white-space:nowrap}
+.pose-thumb {display:none}
+@container pose (min-height:90px) {
+  .pose-open {grid-template:100% / 100%}
+  .pose-thumb,.pose-thumb img {display:block;width:100%;height:100%;object-fit:contain}
+  .pose-expand {justify-self:end;align-self:start;padding:5px;border-radius:50%;background:#231931bb}
+  .pose-expand span {display:none}
+}
+@container illustrated (max-height:352px) {
+  .pose-slot:not([hidden]) + .card-center .prompt {
+    font-size:clamp(1rem,6.3cqw,1.15rem);line-height:1.52;margin:0;
+  }
+}
+@media(max-height:550px) {
+  .card-scroll:has(.pose-slot:not([hidden])) {
+    display:grid;grid-template-columns:1fr auto;grid-template-rows:44px auto auto;
+    align-content:center;align-content:safe center;gap:4px 8px;
+  }
+  .pose-slot {width:100px;height:44px}
+  .pose-slot:not([hidden]) ~ :is(.card-center,.details) {grid-column:1 / -1}
+  .pose-slot:not([hidden]) + .card-center .prompt {font-size:1rem;line-height:1.45}
+}
+@media(max-height:355px) and (min-width:520px) {
+  .card-scroll:has(.pose-slot:not([hidden])) {
+    grid-template-columns:auto 1fr 80px;grid-template-rows:44px auto;gap:2px 6px;
+  }
+  .card-header:has(+ .pose-slot:not([hidden]))::before,
+  .card-header:has(+ .pose-slot:not([hidden]))::after {display:none}
+  .pose-slot {width:80px;grid-column:3}
+  .pose-slot:not([hidden]) ~ .details {grid-area:1 / 2;gap:6px}
+  .pose-slot:not([hidden]) ~ .details span {padding:0;background:none}
+  .pose-slot:not([hidden]) + .card-center .prompt {line-height:1.32}
+}
+#pose-sheet {width:min(620px,100%);padding:16px 20px max(22px,env(safe-area-inset-bottom))}
+#pose-sheet header {display:flex;align-items:center;gap:8px}
+#pose-title {flex:1;font-size:1.35rem}
+#pose-sheet button {min-width:44px;padding:6px 12px;font-size:.88rem}
+#pose-sheet [data-dismiss] {display:grid;place-items:center;padding:0;border-color:transparent}
+#pose-crop {
+  overflow:auto;overscroll-behavior:contain;aspect-ratio:8/5;margin:16px auto;
+  background:radial-gradient(ellipse at 75% 4%,#41334f,transparent 66%),#241d33;
+  border-radius:14px;scrollbar-width:thin;
+}
+#pose-crop:focus-visible {outline:2px solid var(--ice)}
+#pose-crop img {display:block;width:100%;height:auto;cursor:zoom-in}
+#pose-crop.enlarged img {width:200%;cursor:zoom-out}
+@media(min-height:551px) {
+  #pose-crop.enlarged {aspect-ratio:auto;max-height:50dvh}
+}
+#pose-caption {margin:0;text-align:center;color:var(--paper)}
+@media(min-width:621px) {
+  #pose-sheet {margin:auto;border-radius:22px}
+}
+@media(max-height:550px) and (min-width:520px) {
+  #pose-sheet[open] {
+    display:grid;grid-template-columns:minmax(0,1fr) 158px;gap:10px 18px;
+    width:min(96vw,calc(142dvh + 150px));max-height:96dvh;margin:auto;
+    padding:12px;border-radius:18px;align-items:center;
+  }
+  #pose-sheet header {flex-wrap:wrap;justify-content:center;align-self:end}
+  #pose-title {flex-basis:100%;text-align:center}
+  #pose-crop {grid-row:1 / 3;width:100%;margin:0}
+  #pose-caption {align-self:start}
+}
 .card[data-state="ready"] .prompt {font: .95rem/1.7 system-ui,sans-serif;color:#f0dbe7}
 .play-meta {display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:44px}
 .play-meta #status {margin:0 4px;letter-spacing:.04em}

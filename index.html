@@ -127,6 +127,15 @@
             <button id="flip" type="button" aria-label="翻开卡牌" hidden></button>
             <div class="card-scroll" aria-live="polite" aria-atomic="true">
               <div id="card-header" class="card-header" hidden><span id="kind"></span></div>
+              <div class="pose-slot" hidden>
+                <button type="button" id="pose-open" class="pose-open" aria-haspopup="dialog" aria-controls="pose-sheet">
+                  <span class="pose-thumb"></span>
+                  <span class="pose-expand">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+                    <span>查看图示</span>
+                  </span>
+                </button>
+              </div>
               <div class="card-center">
                 <div class="suit" aria-hidden="true"><i></i></div>
                 <h2 id="card-title">准备开牌</h2>
@@ -159,6 +168,17 @@
     </div>
   </main>
   <div id="notice" role="status" hidden></div>
+  <dialog id="pose-sheet" aria-labelledby="pose-title" aria-describedby="pose-caption">
+    <header>
+      <h2 id="pose-title"></h2>
+      <button type="button" class="quiet" id="pose-zoom">放大 2×</button>
+      <button type="button" class="quiet" data-dismiss aria-label="关闭图示" autofocus>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4"/></svg>
+      </button>
+    </header>
+    <div id="pose-crop" role="region" aria-label="图示细节" tabindex="0"></div>
+    <p id="pose-caption"></p>
+  </dialog>
   <dialog id="save-sheet" aria-labelledby="save-title">
     <form id="save-form">
       <h2 id="save-title">存为常用牌组</h2>
@@ -184,6 +204,7 @@
     <h2 id="guide-title">怎么玩</h2>
     <p>选一个难度快速开局，或自定义牌组。筛选会直接生效，还可以展开牌型，逐张取消不想玩的牌。</p>
     <p>轻点牌背开始。左右滑动或点「翻下一张」都能换牌，点「撤销」回到上一张。只玩大家都愿意的内容，随时可以跳过。</p>
+    <p>部分牌附有姿势图。点插图或「查看图示」可以放大，计时会暂停。</p>
     <p>计时牌可以暂停和继续。点「沉浸」收起工具栏，点「退出沉浸」或返回即可恢复。</p>
     <p>进度和常用牌组仅保存在本机浏览器。可在选牌页结束牌局或删除常用牌组。</p>
     <form method="dialog"><button class="primary">知道了</button></form>
@@ -256,12 +277,12 @@
       const css = new Promise((resolve, reject) => {
         const link = document.createElement("link");
         link.rel = "stylesheet";
-        link.href = "./style.css?v=21";
+        link.href = "./style.css?v=22";
         link.onload = resolve;
         link.onerror = reject;
         document.head.append(link);
       });
-      await Promise.all([import("./app.js?v=21").then(app => app.loadDeck()), css]);
+      await Promise.all([import("./app.js?v=22").then(app => app.loadDeck()), css]);
       navigator.serviceWorker?.controller?.postMessage({type:"cache-extras"});
       document.getElementById("launch").hidden = true;
       document.documentElement.classList.remove("starting");

@@ -1,14 +1,14 @@
 const cachePrefix = "kaipai-";
-const cacheName = `${cachePrefix}v21`;
+const cacheName = `${cachePrefix}v22`;
 const url = path => new URL(path, self.registration.scope).href;
 const home = url("./index.html");
-const catalog = url("./cards-cn.json?v=21");
+const catalog = url("./cards-cn.json?v=22");
 const required = [
-  home, catalog, url("./style.css?v=21"), url("./app.js?v=21"), url("./deck.js?v=21"),
-  url("./storage.js?v=21"), url("./library.js?v=21"),
+  home, catalog, url("./style.css?v=22"), url("./app.js?v=22"), url("./deck.js?v=22"),
+  url("./storage.js?v=22"), url("./library.js?v=22"), url("./poses.js?v=22"),
 ];
 const extras = [
-  "./moonlake.jpg", "./fonts/kaipai-serif.woff2",
+  "./moonlake.jpg", "./fonts/kaipai-serif.woff2", "./poses.svg?v=22",
   "./manifest.webmanifest", "./icons/kaipai-32.png", "./icons/kaipai-192.png",
   "./icons/kaipai-512.png", "./icons/kaipai-maskable.png",
 ].map(url);
@@ -106,7 +106,8 @@ self.addEventListener("fetch", event => {
   const { request } = event;
   if (request.method !== "GET" || !request.url.startsWith(self.registration.scope)) return;
   const navigating = request.mode === "navigate";
-  const path = navigating ? home : request.url;
+  // The SVG fragment selects a drawing, but all drawings use one cached file.
+  const path = navigating ? home : request.url.split("#", 1)[0];
   if (!shell.includes(path)) return;
   if (navigating) event.waitUntil(repairExtras());
   event.respondWith((async () => {
